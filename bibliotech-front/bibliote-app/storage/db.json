@@ -1,0 +1,1231 @@
+{
+  "categorias": [
+    {
+      "id": "c1",
+      "nome": "Terror",
+      "descricao": "Livros que exploram o medo, o sobrenatural e o suspense."
+    },
+    {
+      "id": "c2",
+      "nome": "Fantasia",
+      "descricao": "Histórias com elementos mágicos, mundos fictícios e criaturas lendárias."
+    },
+    {
+      "id": "c3",
+      "nome": "Romance",
+      "descricao": "Foca nas emoções e nos relacionamentos amorosos entre os personagens."
+    },
+    {
+      "id": "c4",
+      "nome": "Drama",
+      "descricao": "Enredos emocionantes que retratam conflitos profundos da vida."
+    },
+    {
+      "id": "c5",
+      "nome": "Comédia",
+      "descricao": "Narrativas leves e engraçadas que visam entreter e divertir."
+    },
+    {
+      "id": "c6",
+      "nome": "Ficção Científica",
+      "descricao": "Histórias com base científica, muitas vezes envolvendo o futuro, tecnologia e espaço."
+    },
+    {
+      "id": "c7",
+      "nome": "Aventura",
+      "descricao": "Protagonistas em jornadas épicas, cheias de ação e perigos."
+    },
+    {
+      "id": "c8",
+      "nome": "Suspense",
+      "descricao": "Narrativas que mantêm o leitor na expectativa com reviravoltas e mistérios."
+    },
+    {
+      "id": "c9",
+      "nome": "Biografia",
+      "descricao": "Relatos sobre a vida de pessoas reais, famosas ou anônimas."
+    },
+    {
+      "id": "c10",
+      "nome": "Histórico",
+      "descricao": "Ambientações em períodos históricos com eventos e personagens reais ou fictícios."
+    },
+    {
+      "id": "c11",
+      "nome": "Autoajuda",
+      "descricao": "Livros com conselhos sobre comportamento, saúde emocional e sucesso pessoal."
+    },
+    {
+      "id": "c12",
+      "nome": "Infantil",
+      "descricao": "Obras voltadas para crianças, com linguagens e temas apropriados para a idade."
+    },
+    {
+      "id": "c13",
+      "nome": "Juvenil",
+      "descricao": "Histórias voltadas para o público adolescente com temas de transição e descobertas."
+    },
+    {
+      "id": "c14",
+      "nome": "Poesia",
+      "descricao": "Textos em verso que expressam sentimentos, ideias e beleza estética."
+    },
+    {
+      "id": "c15",
+      "nome": "Didático",
+      "descricao": "Material voltado para o aprendizado em escolas e cursos."
+    },
+    {
+      "id": "c17",
+      "nome": "Policial",
+      "descricao": "Mistérios e investigações geralmente com detetives e crimes."
+    },
+    {
+      "id": "c18",
+      "nome": "Erótico",
+      "descricao": "Exploração de temáticas sensuais e sexuais em narrativas literárias."
+    },
+    {
+      "id": "c19",
+      "nome": "Clássico",
+      "descricao": "Obras consagradas da literatura que marcaram época."
+    },
+    {
+      "id": "c20",
+      "nome": "Tecnologia",
+      "descricao": "Livros sobre avanços, conceitos e aplicações tecnológicas."
+    }
+  ],
+  "estoques": [
+    {
+      "id": "c4d5e6",
+      "codigoBarras": "9780000000002",
+      "quantidade": 5,
+      "livro": "livro-2"
+    },
+    {
+      "id": "f7g8h9",
+      "codigoBarras": "9780000000003",
+      "quantidade": 2,
+      "livro": "livro-3"
+    },
+    {
+      "id": "i1j2k3",
+      "codigoBarras": "9780000000004",
+      "quantidade": 4,
+      "livro": "livro-4"
+    },
+    {
+      "id": "l4m5n6",
+      "codigoBarras": "9780000000005",
+      "quantidade": 6,
+      "livro": "livro-5"
+    },
+    {
+      "id": "o7p8q9",
+      "codigoBarras": "9780000000006",
+      "quantidade": 1,
+      "livro": "livro-6"
+    },
+    {
+      "id": "r1s2t3",
+      "codigoBarras": "9780000000007",
+      "quantidade": 3,
+      "livro": "livro-7"
+    },
+    {
+      "id": "u4v5w6",
+      "codigoBarras": "9780000000008",
+      "quantidade": 7,
+      "livro": "livro-8"
+    },
+    {
+      "id": "x7y8z9",
+      "codigoBarras": "9780000000009",
+      "quantidade": 2,
+      "livro": "livro-9"
+    },
+    {
+      "id": "a9b8c7",
+      "codigoBarras": "9780000000010",
+      "quantidade": 4,
+      "livro": "livro-10"
+    }
+  ],
+  "fornecedores": [
+    {
+      "id": "lf8alq",
+      "nome": "Distribuidora Literária LTDA ",
+      "cnpj": "66.610.502/8357-69",
+      "cep": "68319-999",
+      "rua": "Rua do Saber",
+      "bairro": "Jardins",
+      "estado": "DF",
+      "cidade": "Brasília",
+      "telefone": "(61) 91086-6650",
+      "email": "distribuidoraliterarialtda@exemplo.com"
+    },
+    {
+      "id": "ahugee",
+      "nome": "Editora Saber EIRELI",
+      "cnpj": "48.996.103/4570-97",
+      "cep": "99145-581",
+      "rua": "Rua dos Livros",
+      "bairro": "Vila Nova",
+      "estado": "SP",
+      "cidade": "São Paulo",
+      "telefone": "(25) 91217-4744",
+      "email": "editorasabereireli@exemplo.com"
+    },
+    {
+      "id": "f68dvl",
+      "nome": "Grupo Educacional SA",
+      "cnpj": "13.160.992/1412-60",
+      "cep": "20325-741",
+      "rua": "Rua dos Livros",
+      "bairro": "Bela Vista",
+      "estado": "RS",
+      "cidade": "Porto Alegre",
+      "telefone": "(27) 92608-8289",
+      "email": "grupoeducacionalsa@exemplo.com"
+    },
+    {
+      "id": "kbhe5v",
+      "nome": "Livros & Cia SA",
+      "cnpj": "23.699.911/9195-83",
+      "cep": "90109-573",
+      "rua": "Rua dos Andradas",
+      "bairro": "Industrial",
+      "estado": "BA",
+      "cidade": "Salvador",
+      "telefone": "(81) 93724-2269",
+      "email": "livroseciasa@exemplo.com"
+    },
+    {
+      "id": "7kbmuz",
+      "nome": "Fornecedora Nacional ME",
+      "cnpj": "75.114.337/4492-11",
+      "cep": "43802-446",
+      "rua": "Rua dos Andradas",
+      "bairro": "Bela Vista",
+      "estado": "AM",
+      "cidade": "Manaus",
+      "telefone": "(66) 99229-9738",
+      "email": "fornecedoranacionalme@exemplo.com"
+    },
+    {
+      "id": "zjzue6",
+      "nome": "Mundo dos Livros LTDA",
+      "cnpj": "26.303.998/4599-54",
+      "cep": "96044-227",
+      "rua": "Rua das Flores",
+      "bairro": "Industrial",
+      "estado": "MG",
+      "cidade": "Belo Horizonte",
+      "telefone": "(50) 94179-2273",
+      "email": "mundodoslivrosltda@exemplo.com"
+    },
+    {
+      "id": "k3kcog",
+      "nome": "Sabedoria e Conhecimento SA",
+      "cnpj": "68.842.669/1315-21",
+      "cep": "82150-879",
+      "rua": "Rua dos Livros",
+      "bairro": "Bela Vista",
+      "estado": "SP",
+      "cidade": "São Paulo",
+      "telefone": "(88) 92740-4444",
+      "email": "sabedoriaeconhecimentosa@exemplo.com"
+    },
+    {
+      "id": "rg9n8z",
+      "nome": "Leitura Brasil SA",
+      "cnpj": "53.670.478/3541-27",
+      "cep": "77423-538",
+      "rua": "Rua dos Livros",
+      "bairro": "Vila Nova",
+      "estado": "RJ",
+      "cidade": "Rio de Janeiro",
+      "telefone": "(60) 95882-5719",
+      "email": "leiturabrasilsa@exemplo.com"
+    },
+    {
+      "id": "z7vxxp",
+      "nome": "Rede Literária LTDA",
+      "cnpj": "60.752.256/3079-41",
+      "cep": "56563-532",
+      "rua": "Rua dos Andradas",
+      "bairro": "Bela Vista",
+      "estado": "RS",
+      "cidade": "Porto Alegre",
+      "telefone": "(26) 95518-4815",
+      "email": "redeliterárialtda@exemplo.com"
+    },
+    {
+      "id": "t4cc56",
+      "nome": "Editora Central SA",
+      "cnpj": "22.981.544/5397-25",
+      "cep": "93769-853",
+      "rua": "Rua dos Livros",
+      "bairro": "Centro",
+      "estado": "BA",
+      "cidade": "Salvador",
+      "telefone": "(32) 92923-6225",
+      "email": "editoracentralsa@exemplo.com"
+    },
+    {
+      "id": "hudogf",
+      "nome": "Livros do Saber SA",
+      "cnpj": "54.904.838/1543-37",
+      "cep": "38308-735",
+      "rua": "Rua da Paz",
+      "bairro": "Jardins",
+      "estado": "DF",
+      "cidade": "Brasília",
+      "telefone": "(54) 91518-6198",
+      "email": "livrosdosabersa@exemplo.com"
+    },
+    {
+      "id": "u664e3",
+      "nome": "Casa do Livro SA",
+      "cnpj": "79.245.823/7927-96",
+      "cep": "38523-256",
+      "rua": "Rua das Flores",
+      "bairro": "Vila Nova",
+      "estado": "BA",
+      "cidade": "Salvador",
+      "telefone": "(25) 97259-8782",
+      "email": "casadolivrosa@exemplo.com"
+    },
+    {
+      "id": "ruvscw",
+      "nome": "Biblioteca Ativa EIRELI",
+      "cnpj": "46.278.233/1014-49",
+      "cep": "12363-300",
+      "rua": "Rua do Saber",
+      "bairro": "Jardins",
+      "estado": "CE",
+      "cidade": "Fortaleza",
+      "telefone": "(31) 96735-2052",
+      "email": "bibliotecaativaeireli@exemplo.com"
+    },
+    {
+      "id": "yky0z3",
+      "nome": "Conhecimento Já LTDA",
+      "cnpj": "17.517.379/2784-25",
+      "cep": "46331-967",
+      "rua": "Rua dos Livros",
+      "bairro": "Vila Nova",
+      "estado": "CE",
+      "cidade": "Fortaleza",
+      "telefone": "(98) 92522-4264",
+      "email": "conhecimentojáltda@exemplo.com"
+    },
+    {
+      "id": "ru9gou",
+      "nome": "Universo Literário LTDA",
+      "cnpj": "59.157.123/5379-92",
+      "cep": "64229-983",
+      "rua": "Rua dos Livros",
+      "bairro": "Vila Nova",
+      "estado": "RJ",
+      "cidade": "Rio de Janeiro",
+      "telefone": "(62) 92347-9951",
+      "email": "universoliterárioltda@exemplo.com"
+    },
+    {
+      "id": "5vp8ii",
+      "nome": "Editora Acadêmica SA",
+      "cnpj": "98.156.928/2231-19",
+      "cep": "23294-921",
+      "rua": "Rua da Paz",
+      "bairro": "Industrial",
+      "estado": "PE",
+      "cidade": "Recife",
+      "telefone": "(78) 99248-6539",
+      "email": "editoraacadêmicasa@exemplo.com"
+    },
+    {
+      "id": "dmr5em",
+      "nome": "Cultura em Papel SA",
+      "cnpj": "86.980.278/9105-86",
+      "cep": "10350-210",
+      "rua": "Rua das Flores",
+      "bairro": "Centro",
+      "estado": "BA",
+      "cidade": "Salvador",
+      "telefone": "(54) 99044-8590",
+      "email": "culturaempapelsa@exemplo.com"
+    },
+    {
+      "id": "49xd0b",
+      "nome": "Progresso Editorial SA",
+      "cnpj": "18.300.603/3592-25",
+      "cep": "80472-393",
+      "rua": "Rua dos Livros",
+      "bairro": "Bela Vista",
+      "estado": "PE",
+      "cidade": "Recife",
+      "telefone": "(40) 98797-3789",
+      "email": "progressoeditorialsa@exemplo.com"
+    },
+    {
+      "id": "ts53ji",
+      "nome": "Educando o Brasil SA",
+      "cnpj": "14.583.399/2176-98",
+      "cep": "52713-947",
+      "rua": "Rua do Saber",
+      "bairro": "Bela Vista",
+      "estado": "RJ",
+      "cidade": "Rio de Janeiro",
+      "telefone": "(34) 91966-3349",
+      "email": "educandoobrasilsa@exemplo.com"
+    }
+  ],
+  "funcionarios": [
+    {
+      "id": "uls66z",
+      "nome": "Samuel Felipe",
+      "cpf": "123.123.123-12",
+      "cargo": "Mais ainda",
+      "telefone": "(12) 31231-2312",
+      "email": "azfzsd@gmail.com",
+      "data_admissao": "2025-02-12",
+      "cep": "12312-231",
+      "rua": "asda",
+      "bairro": "asdawa",
+      "numero": "1231",
+      "estado": "RO",
+      "cidade": "Ji-Paraná"
+    },
+    {
+      "id": "emp01",
+      "nome": "Bruna Martins",
+      "cpf": "321.654.987-00",
+      "cargo": "Atendente",
+      "telefone": "(69) 99991-1122",
+      "email": "bruna.martins@email.com",
+      "data_admissao": "2023-01-15",
+      "cep": "76900-123",
+      "rua": "Rua das Flores",
+      "bairro": "Jardim Primavera",
+      "numero": "45",
+      "estado": "RO",
+      "cidade": "Ji-Paraná"
+    },
+    {
+      "id": "emp02",
+      "nome": "Lucas Oliveira",
+      "cpf": "987.654.321-11",
+      "cargo": "Gerente",
+      "telefone": "(69) 98888-7766",
+      "email": "lucas.oliveira@email.com",
+      "data_admissao": "2022-08-20",
+      "cep": "76901-234",
+      "rua": "Av. Brasil",
+      "bairro": "Centro",
+      "numero": "1220",
+      "estado": "RO",
+      "cidade": "Ji-Paraná"
+    },
+    {
+      "id": "emp03",
+      "nome": "Aline Souza",
+      "cpf": "111.222.333-44",
+      "cargo": "Auxiliar Administrativo",
+      "telefone": "(69) 98888-1234",
+      "email": "aline.souza@email.com",
+      "data_admissao": "2021-05-10",
+      "cep": "76904-111",
+      "rua": "Rua Acre",
+      "bairro": "Nova Brasília",
+      "numero": "78",
+      "estado": "RO",
+      "cidade": "Ji-Paraná"
+    },
+    {
+      "id": "emp04",
+      "nome": "Rafael Lima",
+      "cpf": "555.666.777-88",
+      "cargo": "Supervisor",
+      "telefone": "(69) 99777-5566",
+      "email": "rafael.lima@email.com",
+      "data_admissao": "2020-09-30",
+      "cep": "76902-890",
+      "rua": "Rua Goiás",
+      "bairro": "Dom Bosco",
+      "numero": "456",
+      "estado": "RO",
+      "cidade": "Ji-Paraná"
+    },
+    {
+      "id": "emp05",
+      "nome": "Juliana Castro",
+      "cpf": "999.888.777-66",
+      "cargo": "Financeiro",
+      "telefone": "(69) 99666-2233",
+      "email": "juliana.castro@email.com",
+      "data_admissao": "2023-04-02",
+      "cep": "76903-678",
+      "rua": "Av. Marechal Rondon",
+      "bairro": "Primavera",
+      "numero": "101",
+      "estado": "RO",
+      "cidade": "Ji-Paraná"
+    },
+    {
+      "id": "emp06",
+      "nome": "Thiago Mendes",
+      "cpf": "444.555.666-22",
+      "cargo": "TI",
+      "telefone": "(69) 99444-9988",
+      "email": "thiago.mendes@email.com",
+      "data_admissao": "2024-03-18",
+      "cep": "76905-456",
+      "rua": "Rua Rio Branco",
+      "bairro": "Nova Ji-Paraná",
+      "numero": "75",
+      "estado": "RO",
+      "cidade": "Ji-Paraná"
+    },
+    {
+      "id": "emp07",
+      "nome": "Camila Rocha",
+      "cpf": "123.321.456-09",
+      "cargo": "RH",
+      "telefone": "(69) 99333-6677",
+      "email": "camila.rocha@email.com",
+      "data_admissao": "2022-12-10",
+      "cep": "76907-111",
+      "rua": "Rua Maranhão",
+      "bairro": "Cafezinho",
+      "numero": "910",
+      "estado": "RO",
+      "cidade": "Ji-Paraná"
+    },
+    {
+      "id": "emp08",
+      "nome": "Pedro Henrique",
+      "cpf": "321.456.789-00",
+      "cargo": "Almoxarife",
+      "telefone": "(69) 99123-4455",
+      "email": "pedro.henrique@email.com",
+      "data_admissao": "2024-01-08",
+      "cep": "76906-200",
+      "rua": "Rua Dom Pedro",
+      "bairro": "Bela Vista",
+      "numero": "321",
+      "estado": "RO",
+      "cidade": "Ji-Paraná"
+    },
+    {
+      "id": "emp09",
+      "nome": "Fernanda Lima",
+      "cpf": "888.777.666-55",
+      "cargo": "Marketing",
+      "telefone": "(69) 99222-3344",
+      "email": "fernanda.lima@email.com",
+      "data_admissao": "2022-06-01",
+      "cep": "76908-321",
+      "rua": "Rua Pernambuco",
+      "bairro": "Nova Esperança",
+      "numero": "67",
+      "estado": "RO",
+      "cidade": "Ji-Paraná"
+    },
+    {
+      "id": "emp10",
+      "nome": "Carlos Eduardo",
+      "cpf": "111.999.888-77",
+      "cargo": "Segurança",
+      "telefone": "(69) 99555-7788",
+      "email": "carlos.eduardo@email.com",
+      "data_admissao": "2021-07-14",
+      "cep": "76909-876",
+      "rua": "Rua Cuiabá",
+      "bairro": "Parque São Pedro",
+      "numero": "223",
+      "estado": "RO",
+      "cidade": "Ji-Paraná"
+    },
+    {
+      "id": "emp11",
+      "nome": "Tatiane Silva",
+      "cpf": "222.333.444-55",
+      "cargo": "Secretária",
+      "telefone": "(69) 99888-1122",
+      "email": "tatiane.silva@email.com",
+      "data_admissao": "2023-05-11",
+      "cep": "76900-101",
+      "rua": "Rua Dom Bosco",
+      "bairro": "São Bernardo",
+      "numero": "900",
+      "estado": "RO",
+      "cidade": "Ji-Paraná"
+    },
+    {
+      "id": "emp12",
+      "nome": "Gabriel Almeida",
+      "cpf": "777.444.333-22",
+      "cargo": "Estagiário",
+      "telefone": "(69) 99777-8899",
+      "email": "gabriel.almeida@email.com",
+      "data_admissao": "2025-02-01",
+      "cep": "76901-222",
+      "rua": "Rua Bahia",
+      "bairro": "Nova Brasília",
+      "numero": "404",
+      "estado": "RO",
+      "cidade": "Ji-Paraná"
+    },
+    {
+      "id": "emp13",
+      "nome": "Marina Costa",
+      "cpf": "999.111.222-33",
+      "cargo": "Designer",
+      "telefone": "(69) 99111-2233",
+      "email": "marina.costa@email.com",
+      "data_admissao": "2024-06-06",
+      "cep": "76903-333",
+      "rua": "Av. Maringá",
+      "bairro": "Jardim das Oliveiras",
+      "numero": "678",
+      "estado": "RO",
+      "cidade": "Ji-Paraná"
+    },
+    {
+      "id": "emp14",
+      "nome": "João Vitor",
+      "cpf": "456.789.123-00",
+      "cargo": "Operador",
+      "telefone": "(69) 99000-1122",
+      "email": "joao.vitor@email.com",
+      "data_admissao": "2023-11-20",
+      "cep": "76902-456",
+      "rua": "Rua Belém",
+      "bairro": "Novo Tempo",
+      "numero": "77",
+      "estado": "RO",
+      "cidade": "Ji-Paraná"
+    },
+    {
+      "id": "emp15",
+      "nome": "Ana Beatriz",
+      "cpf": "789.123.456-99",
+      "cargo": "Analista",
+      "telefone": "(69) 99999-1111",
+      "email": "ana.beatriz@email.com",
+      "data_admissao": "2022-10-10",
+      "cep": "76904-444",
+      "rua": "Rua São Paulo",
+      "bairro": "Nova Aliança",
+      "numero": "320",
+      "estado": "RO",
+      "cidade": "Ji-Paraná"
+    },
+    {
+      "id": "emp16",
+      "nome": "Diego Fernandes",
+      "cpf": "111.444.777-33",
+      "cargo": "Zelador",
+      "telefone": "(69) 99888-8877",
+      "email": "diego.fernandes@email.com",
+      "data_admissao": "2023-03-12",
+      "cep": "76906-555",
+      "rua": "Rua Vitória Régia",
+      "bairro": "Castanheiras",
+      "numero": "121",
+      "estado": "RO",
+      "cidade": "Ji-Paraná"
+    },
+    {
+      "id": "emp17",
+      "nome": "Patrícia Lopes",
+      "cpf": "888.222.111-44",
+      "cargo": "Contadora",
+      "telefone": "(69) 99222-5566",
+      "email": "patricia.lopes@email.com",
+      "data_admissao": "2021-01-05",
+      "cep": "76907-678",
+      "rua": "Rua Natal",
+      "bairro": "Sagrada Família",
+      "numero": "88",
+      "estado": "RO",
+      "cidade": "Ji-Paraná"
+    },
+    {
+      "id": "emp18",
+      "nome": "Rodrigo Cardoso",
+      "cpf": "222.111.333-66",
+      "cargo": "Motorista",
+      "telefone": "(69) 99777-6655",
+      "email": "rodrigo.cardoso@email.com",
+      "data_admissao": "2020-04-23",
+      "cep": "76908-888",
+      "rua": "Rua Rondônia",
+      "bairro": "Nova Vida",
+      "numero": "505",
+      "estado": "RO",
+      "cidade": "Ji-Paraná"
+    },
+    {
+      "id": "emp19",
+      "nome": "Letícia Moraes",
+      "cpf": "333.555.777-88",
+      "cargo": "Recepcionista",
+      "telefone": "(69) 99444-3344",
+      "email": "leticia.moraes@email.com",
+      "data_admissao": "2024-09-17",
+      "cep": "76909-444",
+      "rua": "Rua Manaus",
+      "bairro": "Jardim das Palmeiras",
+      "numero": "311",
+      "estado": "RO",
+      "cidade": "Ji-Paraná"
+    },
+    {
+      "id": "emp20",
+      "nome": "Marcelo Teixeira",
+      "cpf": "555.333.222-11",
+      "cargo": "Auxiliar de Serviços Gerais",
+      "telefone": "(69) 99333-9999",
+      "email": "marcelo.teixeira@email.com",
+      "data_admissao": "2022-02-02",
+      "cep": "76900-888",
+      "rua": "Rua Florianópolis",
+      "bairro": "Presidente Médici",
+      "numero": "142",
+      "estado": "RO",
+      "cidade": "Ji-Paraná"
+    }
+  ],
+  "livros": [
+    {
+      "id": "livro-2",
+      "titulo": "Harry Potter e a Pedra Filosofal",
+      "autor": "J.K. Rowling",
+      "ISBN": "ISBN-0002",
+      "ano_publicacao": "1997-06-26",
+      "editora": "Rocco",
+      "categoria": "c2",
+      "sinopse": "Primeiro livro da série Harry Potter."
+    },
+    {
+      "id": "livro-3",
+      "titulo": "1984",
+      "autor": "George Orwell",
+      "ISBN": "ISBN-0003",
+      "ano_publicacao": "1949-06-08",
+      "editora": "Companhia das Letras",
+      "categoria": "c6",
+      "sinopse": "Uma visão sombria de um futuro totalitário."
+    },
+    {
+      "id": "livro-4",
+      "titulo": "Dom Casmurro",
+      "autor": "Machado de Assis",
+      "ISBN": "ISBN-0004",
+      "ano_publicacao": "1899-01-01",
+      "editora": "Editora Brasileira",
+      "categoria": "c3",
+      "sinopse": "A história de Bentinho e Capitu."
+    },
+    {
+      "id": "livro-5",
+      "titulo": "Capitães da Areia",
+      "autor": "Jorge Amado",
+      "ISBN": "ISBN-0005",
+      "ano_publicacao": "1937-01-01",
+      "editora": "Companhia das Letras",
+      "categoria": "c3",
+      "sinopse": "Grupo de meninos de rua em Salvador."
+    },
+    {
+      "id": "livro-6",
+      "titulo": "O Sol é Para Todos",
+      "autor": "Harper Lee",
+      "ISBN": "ISBN-0006",
+      "ano_publicacao": "1960-07-11",
+      "editora": "Editora Harper",
+      "categoria": "c4",
+      "sinopse": "Questões raciais nos EUA."
+    },
+    {
+      "id": "livro-7",
+      "titulo": "A Culpa é das Estrelas",
+      "autor": "John Green",
+      "ISBN": "ISBN-0007",
+      "ano_publicacao": "2012-01-10",
+      "editora": "Intrínseca",
+      "categoria": "c3",
+      "sinopse": "Dois adolescentes com câncer se apaixonam."
+    },
+    {
+      "id": "livro-8",
+      "titulo": "O Código Da Vinci",
+      "autor": "Dan Brown",
+      "ISBN": "ISBN-0008",
+      "ano_publicacao": "2003-03-18",
+      "editora": "Sextante",
+      "categoria": "c8",
+      "sinopse": "Mistérios envolvendo religião e história."
+    },
+    {
+      "id": "livro-9",
+      "titulo": "O Alquimista",
+      "autor": "Paulo Coelho",
+      "ISBN": "ISBN-0009",
+      "ano_publicacao": "1988-01-01",
+      "editora": "Rocco",
+      "categoria": "c11",
+      "sinopse": "Jornada espiritual de um jovem pastor."
+    },
+    {
+      "id": "livro-10",
+      "titulo": "Orgulho e Preconceito",
+      "autor": "Jane Austen",
+      "ISBN": "ISBN-0010",
+      "ano_publicacao": "1813-01-28",
+      "editora": "Penguin",
+      "categoria": "c3",
+      "sinopse": "Clássico sobre relacionamentos e status social."
+    },
+    {
+      "id": "livro-11",
+      "titulo": "1984",
+      "autor": "George Orwell",
+      "ISBN": "ISBN-0011",
+      "ano_publicacao": "1949-06-08",
+      "editora": "Companhia das Letras",
+      "categoria": "c6",
+      "sinopse": "Um romance sobre vigilância totalitária e liberdade."
+    },
+    {
+      "id": "livro-12",
+      "titulo": "Dom Casmurro",
+      "autor": "Machado de Assis",
+      "ISBN": "ISBN-0012",
+      "ano_publicacao": "1899-01-01",
+      "editora": "Editora Record",
+      "categoria": "c3",
+      "sinopse": "Narrativa ambígua sobre amor, ciúme e memória."
+    },
+    {
+      "id": "livro-13",
+      "titulo": "O Hobbit",
+      "autor": "J.R.R. Tolkien",
+      "ISBN": "ISBN-0013",
+      "ano_publicacao": "1937-09-21",
+      "editora": "Martins Fontes",
+      "categoria": "c2",
+      "sinopse": "A aventura de Bilbo Bolseiro em uma terra fantástica."
+    },
+    {
+      "id": "livro-14",
+      "titulo": "O Pequeno Príncipe",
+      "autor": "Antoine de Saint-Exupéry",
+      "ISBN": "ISBN-0014",
+      "ano_publicacao": "1943-04-06",
+      "editora": "Agir",
+      "categoria": "c4",
+      "sinopse": "Uma história poética sobre amizade e amor."
+    },
+    {
+      "id": "livro-15",
+      "titulo": "A Revolução dos Bichos",
+      "autor": "George Orwell",
+      "ISBN": "ISBN-0015",
+      "ano_publicacao": "1945-08-17",
+      "editora": "Companhia das Letras",
+      "categoria": "c17",
+      "sinopse": "Allegoria política sobre a Revolução Russa."
+    },
+    {
+      "id": "livro-16",
+      "titulo": "Capitães da Areia",
+      "autor": "Jorge Amado",
+      "ISBN": "ISBN-0016",
+      "ano_publicacao": "1937-01-01",
+      "editora": "Companhia das Letras",
+      "categoria": "c3",
+      "sinopse": "A vida de meninos de rua em Salvador."
+    },
+    {
+      "id": "livro-17",
+      "titulo": "Ensaio Sobre a Cegueira",
+      "autor": "José Saramago",
+      "ISBN": "ISBN-0017",
+      "ano_publicacao": "1995-01-01",
+      "editora": "Companhia das Letras",
+      "categoria": "c6",
+      "sinopse": "Uma epidemia de cegueira atinge uma cidade inteira."
+    },
+    {
+      "id": "livro-18",
+      "titulo": "O Código Da Vinci",
+      "autor": "Dan Brown",
+      "ISBN": "ISBN-0018",
+      "ano_publicacao": "2003-03-18",
+      "editora": "Sextante",
+      "categoria": "c8",
+      "sinopse": "Mistérios e conspirações envolvendo a Igreja e a arte."
+    },
+    {
+      "id": "livro-19",
+      "titulo": "Harry Potter e a Pedra Filosofal",
+      "autor": "J.K. Rowling",
+      "ISBN": "ISBN-0019",
+      "ano_publicacao": "1997-06-26",
+      "editora": "Rocco",
+      "categoria": "c2",
+      "sinopse": "O início da jornada do jovem bruxo Harry Potter."
+    },
+    {
+      "id": "livro-20",
+      "titulo": "A Menina que Roubava Livros",
+      "autor": "Markus Zusak",
+      "ISBN": "ISBN-0020",
+      "ano_publicacao": "2005-09-01",
+      "editora": "Intrínseca",
+      "categoria": "c4",
+      "sinopse": "História comovente sobre palavras e sobrevivência na guerra."
+    }
+  ],
+  "leitores": [
+    {
+      "id": "2b3c4d",
+      "nome": "Mariana Souza",
+      "email": "mariana.souza@email.com",
+      "cpf": "987.654.321-00",
+      "telefone": "(21) 99876-5432",
+      "dataNasc": "1988-08-22",
+      "Rua": "Av. Atlântica",
+      "Bairro": "Copacabana",
+      "Numero": "456",
+      "cep": "22010-000",
+      "estado": "RJ",
+      "cidade": "Rio de Janeiro"
+    },
+    {
+      "id": "3c4d5e",
+      "nome": "João Pedro",
+      "email": "joao.pedro@email.com",
+      "cpf": "321.654.987-00",
+      "telefone": "(31) 91122-3344",
+      "dataNasc": "1995-01-10",
+      "Rua": "Rua das Palmeiras",
+      "Bairro": "Savassi",
+      "Numero": "321",
+      "cep": "30140-120",
+      "estado": "MG",
+      "cidade": "Belo Horizonte"
+    },
+    {
+      "id": "4d5e6f",
+      "nome": "Ana Clara",
+      "email": "ana.clara@email.com",
+      "cpf": "159.753.486-20",
+      "telefone": "(41) 91234-9876",
+      "dataNasc": "2000-09-25",
+      "Rua": "Rua do Comércio",
+      "Bairro": "Centro",
+      "Numero": "50",
+      "cep": "80010-000",
+      "estado": "PR",
+      "cidade": "Curitiba"
+    },
+    {
+      "id": "5e6f7g",
+      "nome": "Lucas Lima",
+      "email": "lucas.lima@email.com",
+      "cpf": "741.852.963-00",
+      "telefone": "(61) 99885-7788",
+      "dataNasc": "1992-07-30",
+      "Rua": "QS 12",
+      "Bairro": "Areal",
+      "Numero": "100",
+      "cep": "72000-000",
+      "estado": "DF",
+      "cidade": "Brasília"
+    },
+    {
+      "id": "6f7g8h",
+      "nome": "Bruna Silva",
+      "email": "bruna.silva@email.com",
+      "cpf": "111.222.333-44",
+      "telefone": "(62) 98765-4321",
+      "dataNasc": "1994-03-18",
+      "Rua": "Rua T-4",
+      "Bairro": "Setor Bueno",
+      "Numero": "77",
+      "cep": "74230-030",
+      "estado": "GO",
+      "cidade": "Goiânia"
+    },
+    {
+      "id": "7g8h9i",
+      "nome": "Eduardo Martins",
+      "email": "edu.martins@email.com",
+      "cpf": "222.333.444-55",
+      "telefone": "(81) 98877-6655",
+      "dataNasc": "1985-12-12",
+      "Rua": "Rua das Acácias",
+      "Bairro": "Boa Viagem",
+      "Numero": "55",
+      "cep": "51021-000",
+      "estado": "PE",
+      "cidade": "Recife"
+    },
+    {
+      "id": "8h9i0j",
+      "nome": "Tatiane Alves",
+      "email": "tatiane.alves@email.com",
+      "cpf": "333.444.555-66",
+      "telefone": "(85) 91111-2233",
+      "dataNasc": "1991-11-11",
+      "Rua": "Av. Beira Mar",
+      "Bairro": "Meireles",
+      "Numero": "88",
+      "cep": "60165-121",
+      "estado": "CE",
+      "cidade": "Fortaleza"
+    },
+    {
+      "id": "9i0j1k",
+      "nome": "Paulo Victor",
+      "email": "paulo.victor@email.com",
+      "cpf": "444.555.666-77",
+      "telefone": "(71) 91234-0000",
+      "dataNasc": "1993-04-09",
+      "Rua": "Rua Chile",
+      "Bairro": "Comércio",
+      "Numero": "99",
+      "cep": "40020-000",
+      "estado": "BA",
+      "cidade": "Salvador"
+    },
+    {
+      "id": "0j1k2l",
+      "nome": "Larissa Costa",
+      "email": "larissa.costa@email.com",
+      "cpf": "555.666.777-88",
+      "telefone": "(98) 99876-1111",
+      "dataNasc": "1997-02-02",
+      "Rua": "Av. dos Holandeses",
+      "Bairro": "Calhau",
+      "Numero": "12",
+      "cep": "65071-380",
+      "estado": "MA",
+      "cidade": "São Luís"
+    },
+    {
+      "id": "1k2l3m",
+      "nome": "Fernando Rocha",
+      "email": "fernando.rocha@email.com",
+      "cpf": "666.777.888-99",
+      "telefone": "(95) 91122-3344",
+      "dataNasc": "1989-10-01",
+      "Rua": "Rua das Laranjeiras",
+      "Bairro": "São Pedro",
+      "Numero": "11",
+      "cep": "69301-200",
+      "estado": "RR",
+      "cidade": "Boa Vista"
+    },
+    {
+      "id": "2l3m4n",
+      "nome": "Beatriz Gomes",
+      "email": "beatriz.gomes@email.com",
+      "cpf": "777.888.999-00",
+      "telefone": "(82) 99999-8888",
+      "dataNasc": "1996-06-06",
+      "Rua": "Rua do Sol",
+      "Bairro": "Farol",
+      "Numero": "104",
+      "cep": "57051-000",
+      "estado": "AL",
+      "cidade": "Maceió"
+    },
+    {
+      "id": "3m4n5o",
+      "nome": "Henrique Bastos",
+      "email": "henrique.bastos@email.com",
+      "cpf": "888.999.000-11",
+      "telefone": "(92) 93456-7890",
+      "dataNasc": "1998-09-19",
+      "Rua": "Av. Constantino Nery",
+      "Bairro": "Chapada",
+      "Numero": "222",
+      "cep": "69050-000",
+      "estado": "AM",
+      "cidade": "Manaus"
+    },
+    {
+      "id": "4n5o6p",
+      "nome": "Camila Ferreira",
+      "email": "camila.ferreira@email.com",
+      "cpf": "999.000.111-22",
+      "telefone": "(96) 98765-4321",
+      "dataNasc": "2001-08-08",
+      "Rua": "Rua Cândido Mendes",
+      "Bairro": "Centro",
+      "Numero": "300",
+      "cep": "68900-060",
+      "estado": "AP",
+      "cidade": "Macapá"
+    },
+    {
+      "id": "5o6p7q",
+      "nome": "Diego Santos",
+      "email": "diego.santos@email.com",
+      "cpf": "000.111.222-33",
+      "telefone": "(66) 91234-4321",
+      "dataNasc": "1987-03-03",
+      "Rua": "Rua das Araras",
+      "Bairro": "Jardim Primavera",
+      "Numero": "44",
+      "cep": "78000-000",
+      "estado": "MT",
+      "cidade": "Cuiabá"
+    },
+    {
+      "id": "k5re7p",
+      "nome": "asdasdas",
+      "email": "dasdsd@gmail.com",
+      "cpf": "112.312.312-31",
+      "telefone": "(31) 23123-1231",
+      "dataNasc": "2025-07-03",
+      "Rua": "sadasdasdadsasd",
+      "Bairro": "1231231231",
+      "Numero": "12313212312312",
+      "cep": "12312-312",
+      "estado": "MS",
+      "cidade": "Bela Vista"
+    },
+    {
+      "id": "g1pfpu",
+      "nome": "aaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "email": "aaaaaaa@gmail.com",
+      "cpf": "230.120.123-10",
+      "telefone": "(12) 03102-3102",
+      "dataNasc": "2003-03-12",
+      "Rua": "çdçfsjdfçj",
+      "Bairro": "çljsdf~çgljdfçgjdç~j",
+      "Numero": "12312",
+      "estado": "GO",
+      "cidade": "Alto Horizonte"
+    },
+    {
+      "id": "5eq4aq",
+      "nome": "asdasdasdada",
+      "email": "sdadasd@gmail.com",
+      "cpf": "123.120.939-12",
+      "telefone": "(91) 82309-8138",
+      "dataNasc": "2004-02-01",
+      "Rua": "pjdpsjfgçj",
+      "Bairro": "çdskjgçlskdjg",
+      "Numero": "02934923",
+      "estado": "TO",
+      "cidade": "Aragominas"
+    }
+  ],
+  "emprestar": [
+    {
+      "id": "497iel",
+      "leitor": "1k2l3m",
+      "livros": [
+        "livro-2",
+        "livro-17"
+      ],
+      "data_inicio": "2025-07-09",
+      "data_validade": "2025-08-01",
+      "status": "Vencido"
+    },
+    {
+      "id": "st9csq",
+      "leitor": "k5re7p",
+      "livros": [
+        "livro-16",
+        "livro-18"
+      ],
+      "data_inicio": "2025-07-09",
+      "data_validade": "2025-07-31",
+      "status": "Devolvido"
+    },
+    {
+      "id": "se1knp",
+      "leitor": "5o6p7q",
+      "livros": [
+        "livro-7"
+      ],
+      "data_inicio": "2025-07-09",
+      "data_validade": "2025-07-29",
+      "status": "Ativo"
+    },
+    {
+      "id": "8tbv99",
+      "leitor": "2l3m4n",
+      "livros": [
+        "livro-14"
+      ],
+      "data_inicio": "2025-07-10",
+      "data_validade": "2025-07-31",
+      "status": "Devolvido"
+    },
+    {
+      "id": "3xp7la",
+      "leitor": "5o6p7q",
+      "livros": [
+        "livro-15",
+        "livro-14"
+      ],
+      "data_inicio": "2025-07-10",
+      "data_validade": "2025-07-09",
+      "status": "Devolvido"
+    },
+    {
+      "id": "orix79",
+      "leitor": "7g8h9i",
+      "livros": [
+        "livro-11",
+        "livro-17"
+      ],
+      "data_inicio": "2025-07-10",
+      "data_validade": "2025-07-22",
+      "status": "Ativo"
+    },
+    {
+      "id": "dsa809s",
+      "leitor": "asd9a0",
+      "livros": [
+        "livro-11",
+        "livro-17"
+      ],
+      "data_inicio": "2025-07-10",
+      "data_validade": "2025-07-22",
+      "status": "Devolvido"
+    },
+    {
+      "id": "ejaz5w",
+      "leitor": "g1pfpu",
+      "livros": [
+        "livro-2",
+        "livro-18"
+      ],
+      "data_inicio": "2025-07-11",
+      "data_validade": "2025-07-31",
+      "status": "Ativo"
+    },
+    {
+      "id": "srt6d7",
+      "leitor": "6f7g8h",
+      "livros": [
+        "livro-15",
+        "livro-18"
+      ],
+      "data_inicio": "2025-07-11",
+      "data_validade": "2025-07-30",
+      "status": "Ativo"
+    }
+  ]
+}
