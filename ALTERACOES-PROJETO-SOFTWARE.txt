@@ -1,0 +1,543 @@
+ALTERAÇÕES NO PROJETO DE SOFTWARE (projeto-software.docx)
+BiblioTech — o que mudar para o documento ficar igual ao sistema entregue
+===========================================================================
+
+Formato de cada item:
+  ONDE   = seção/código do documento
+  ESTÁ   = como está hoje
+  FICA   = texto sugerido (pronto para colar)
+
+
+---------------------------------------------------------------------------
+1. PRODUCT BACKLOG
+---------------------------------------------------------------------------
+
+1.1
+ONDE: Product Backlog — item "Gerenciar o cadastro de usuários do sistema e níveis de acesso"
+ESTÁ: cita "níveis de acesso".
+FICA: "Gerenciar o cadastro e a autenticação dos funcionários do sistema"
+MOTIVO: o sistema não tem perfis/níveis; todo funcionário autenticado acessa todas as funções.
+
+
+---------------------------------------------------------------------------
+2. ASPECTOS TÉCNICOS DO PRODUTO
+---------------------------------------------------------------------------
+
+2.1
+ONDE: Tecnologias Back End — final do parágrafo
+FICA (acrescentar): "A autenticação dos funcionários é feita por token JWT, e as senhas são
+armazenadas de forma criptografada (hash), nunca em texto puro."
+
+2.2
+ONDE: Aspectos Técnicos — novo item "Implantação"
+FICA: "A aplicação é distribuída em contêineres Docker, orquestrados pelo Docker Compose:
+um contêiner para o banco de dados MySQL, um para a API ASP.NET Core e um para a interface
+Vue.js, servida pelo Nginx, que também encaminha as requisições da interface para a API."
+
+
+---------------------------------------------------------------------------
+3. DOCUMENTO DE REQUISITOS (RFs e requisitos não funcionais)
+---------------------------------------------------------------------------
+
+RF02 — Cadastrar Conta
+3.1
+ONDE: tabela do RF2, campo "Nome:"
+ESTÁ: "Realizar Login"
+FICA: "Cadastrar Conta"
+
+3.2
+ONDE: 2.2
+ESTÁ: "...campos para informar Nome, CPF, Data de Admissão, Telefone e E-mail."
+FICA: "A função deverá possuir campos para informar Nome, CPF, Data de Admissão, Telefone,
+E-mail, Senha e Confirmação de senha, sendo todos obrigatórios."
+
+3.3
+ONDE: 2.6 e 2.7 (as duas últimas linhas da tabela estão sem número)
+FICA: numerar como 2.6 ("Caso os dados já estejam cadastrados...") e 2.7 ("Após o cadastro...").
+
+3.4
+ONDE: RF2 — nova linha 2.8
+FICA: "2.8 | A senha deverá possuir no mínimo 6 caracteres. | Segurança"
+
+
+RF04 — Acessar Menu
+3.5
+ONDE: numeração
+ESTÁ: começa em 4.2 (não existe 4.1).
+FICA: renumerar para 4.1, 4.2, 4.3.
+
+3.6
+ONDE: 4.2
+ESTÁ: "A logo do sistema (formato PNG) será exibida no topo do menu."
+FICA: "A logo do sistema será exibida no topo do menu."
+MOTIVO: o sistema usa a logo em SVG.
+
+3.7
+ONDE: RF4 — nova linha
+FICA: "4.4 | O menu deverá apresentar as opções: Página Inicial, Empréstimos, Devolução, Livros,
+Gêneros, Localizações, Usuários, Aquisições, Fornecedores e Doadores. | Especificação"
+
+
+RF05 — Cadastrar Usuário
+3.8
+ONDE: 5.2
+ESTÁ: "...campos para informar Nome, E-mail, CPF, Matrícula e Telefone, sendo todos obrigatórios."
+FICA: "A função deverá possuir campos para informar Nome, E-mail, Matrícula e Telefone, sendo todos
+obrigatórios."
+
+3.9
+ONDE: RF5 — nova linha
+FICA: "5.7 | O sistema deverá impedir o cadastro de dois usuários com a mesma matrícula. | Confiabilidade"
+
+
+RF06 — Consultar Usuário
+3.10
+ONDE: RF6 — nova linha
+FICA: "6.6 | A tela de detalhes deverá apresentar o histórico de empréstimos do usuário e a situação
+de penalidade. | Especificação"
+
+
+RF07 — Cadastrar Livro
+3.11
+ONDE: 7.2
+ESTÁ: "...título, autor, editora, sinopse, ano de publicação e ISBN, sendo obrigatórios título, autor,
+editora, ano de publicação e ISBN."
+FICA: "A função deverá possuir campos para informar título, autor, editora, gênero, sinopse, ano de
+publicação e ISBN, sendo obrigatórios título, autor, editora, gênero, ano de publicação e ISBN."
+
+3.12
+ONDE: RF7 — nova linha
+FICA: "7.6 | O sistema deverá impedir o cadastro de dois livros com o mesmo ISBN. | Confiabilidade"
+
+
+RF08 — Consultar Acervo
+3.13
+ONDE: 8.8
+ESTÁ: "...alterar a situação do exemplar para "Perdido", "Danificado" ou "Descartado"..."
+FICA: "A edição deverá permitir alterar a situação do exemplar para "Perdido", "Danificado",
+"Descartado" ou de volta para "Disponível", mantendo o registro do exemplar no sistema."
+
+3.14
+ONDE: 8.12
+ESTÁ: "...registrando nome, data e descrição da alteração."
+FICA: "O sistema deverá manter o histórico das alterações de situação dos exemplares, registrando
+o funcionário responsável, a data e hora, a situação anterior, a nova situação e a descrição."
+
+3.15
+ONDE: linha "7.13" dentro do RF8
+FICA: renumerar para 8.13.
+
+3.16
+ONDE: RF8 — nova linha
+FICA: "8.15 | A situação de um exemplar emprestado não poderá ser alterada manualmente; é necessário
+registrar a devolução antes. | Confiabilidade"
+
+
+RF09 — Cadastrar Exemplar
+3.17
+ONDE: 9.4
+ESTÁ: "...informar a localização do exemplar, incluindo estante, prateleira e setor."
+FICA: "A função deverá permitir selecionar a localização do exemplar (setor, estante e prateleira),
+previamente cadastrada na tela de Localizações."
+
+3.18
+ONDE: 9.5
+ESTÁ: "...gerar automaticamente o código do exemplar a partir da estante, prateleira e código sequencial."
+FICA: "O sistema deverá gerar automaticamente o código do exemplar a partir da estante, da prateleira
+e de um código sequencial, no formato E01P02-0003 (estante 01, prateleira 02, sequência 0003)."
+
+
+RF10 — Registrar Aquisição
+3.19
+ONDE: 10.3
+ESTÁ: "...campos para informar fornecedor, modalidade de compra, número do processo ou licitação, data e
+demais informações relacionadas à aquisição."
+FICA: "Quando selecionado o tipo "Compra", o sistema deverá disponibilizar campos para informar
+fornecedor, modalidade de compra, número do processo ou licitação, valor da aquisição, data e
+observações, sendo obrigatórios fornecedor, modalidade de compra e data."
+
+3.20
+ONDE: 10.16
+ESTÁ: "...incluindo estante, prateleira e posição."
+FICA: "O sistema deverá permitir informar a localização física de cada exemplar (setor, estante e
+prateleira)."
+
+3.21
+ONDE: RF10 — nova linha
+FICA: "10.21 | O card de lançamento deverá permitir aplicar a mesma localização a todos os exemplares
+e lançar apenas parte deles, mantendo os demais pendentes. | Usabilidade"
+
+
+RF11 — Consultar Aquisição
+3.22
+ONDE: RF11 — novas linhas
+FICA: "11.6 | A função deverá permitir editar e excluir uma aquisição. | Especificação"
+      "11.7 | O sistema deverá impedir a exclusão de uma aquisição que já possua exemplares lançados e
+      impedir que a quantidade de um livro fique menor que a de exemplares já lançados. | Confiabilidade"
+
+
+RF13 — Consultar Fornecedor
+3.23
+ONDE: 13.4
+ESTÁ: "...pesquisar fornecedores pelo CPF ou CNPJ."
+FICA: "A função deverá permitir pesquisar fornecedores pelo nome, CPF ou CNPJ."
+
+
+RF14 — Registrar Empréstimo
+3.24
+ONDE: 14.3
+ESTÁ: "A função deverá permitir selecionar o exemplar físico que será emprestado."
+FICA: "A função deverá permitir pesquisar o exemplar pelo código, título ou ISBN e selecionar o
+exemplar físico disponível que será emprestado."
+
+3.25
+ONDE: RF14 — nova linha
+FICA: "14.11 | A data prevista de devolução deverá ser sugerida automaticamente para 7 dias após o
+empréstimo, podendo ser alterada pelo funcionário, mas nunca para uma data anterior ao dia atual.
+| Especificação"
+
+
+RF15 — Registrar Devolução
+3.26
+ONDE: 15.1
+ESTÁ: "A função deverá ser acessada pela opção "Empréstimos" no menu lateral."
+FICA: "A função deverá ser acessada pela opção "Devolução" no menu lateral ou pelo botão "Devolver"
+na lista de empréstimos."
+
+3.27
+ONDE: RF15 — novas linhas
+FICA: "15.11 | A função deverá permitir informar a data da devolução, que não pode ser futura nem
+anterior à data do empréstimo. | Confiabilidade"
+      "15.12 | Antes de salvar, o sistema deverá informar se há atraso e quantos dias de penalidade
+      serão aplicados. | Usabilidade"
+      "15.13 | Se o usuário já possuir penalidade ativa, a nova penalidade deverá começar após o
+      término da atual. | Confiabilidade"
+
+
+RF16 — Consultar Empréstimos
+3.28
+ONDE: 16.3
+ESTÁ: "...pesquisar empréstimos pela matrícula do usuário."
+FICA: "A função deverá permitir pesquisar empréstimos pela matrícula ou nome do usuário, título do
+livro ou código do exemplar."
+
+3.29
+ONDE: 16.4
+ESTÁ: "...filtrar os empréstimos de acordo com sua situação."
+FICA: "A função deverá permitir filtrar os empréstimos pelas situações: Em aberto, Em dia, Vencido e
+Devolvido."
+
+
+RF17 — Gerar Relatórios
+3.30
+ONDE: RF17 — nova linha
+FICA: "17.9 | O relatório gerado deverá possuir a opção "Imprimir". | Especificação"
+
+
+REQUISITO NOVO — RF18 Gerenciar Gêneros
+3.31
+FICA: "RF18 – Gerenciar Gêneros. O sistema deve permitir cadastrar, consultar, editar e excluir os
+gêneros dos livros.
+ 18.1 | A função deverá ser acessada pela opção "Gêneros" no menu lateral. | Interface
+ 18.2 | O sistema deverá impedir gêneros com o mesmo nome. | Confiabilidade
+ 18.3 | O sistema deverá impedir a exclusão de um gênero que possua livros cadastrados. | Confiabilidade"
+
+REQUISITO NOVO — RF19 Gerenciar Localizações
+3.32
+FICA: "RF19 – Gerenciar Localizações. O sistema deve permitir cadastrar, consultar, editar e excluir as
+localizações físicas (setor, estante e prateleira) dos exemplares.
+ 19.1 | A função deverá ser acessada pela opção "Localizações" no menu lateral. | Interface
+ 19.2 | O sistema deverá impedir localizações repetidas (mesmo setor, estante e prateleira). | Confiabilidade
+ 19.3 | O sistema deverá impedir a exclusão de uma localização que possua exemplares, e a alteração de
+ estante ou prateleira quando houver exemplares nela. | Confiabilidade"
+
+REQUISITO NOVO — RF20 Gerenciar Doadores
+3.33
+FICA: "RF20 – Gerenciar Doadores. O sistema deve permitir cadastrar, consultar, editar e excluir doadores.
+ 20.1 | A função deverá ser acessada pela opção "Doadores" no menu lateral. | Interface
+ 20.2 | A função deverá permitir pesquisar doadores pelo nome, CPF ou CNPJ. | Usabilidade
+ 20.3 | Ao selecionar um doador, o sistema deverá apresentar suas doações. | Especificação
+ 20.4 | Um usuário da biblioteca só poderá estar vinculado a um doador. | Confiabilidade
+ 20.5 | O sistema deverá impedir a exclusão de um doador que possua doações registradas. | Confiabilidade"
+
+REQUISITO NÃO FUNCIONAL GERAL (acrescentar no início do Documento de Requisitos ou em cada RF de cadastro)
+3.34
+FICA: "RNF – O sistema deverá impedir a exclusão de qualquer registro que esteja vinculado a outros
+dados (ex.: usuário com empréstimos, livro com exemplares, fornecedor com aquisições), exibindo uma
+mensagem que explique o motivo."
+3.35
+FICA: "RNF – O sistema deverá validar os dígitos verificadores de CPF e CNPJ."
+
+
+---------------------------------------------------------------------------
+4. PROTÓTIPO
+---------------------------------------------------------------------------
+
+4.1
+ONDE: título do protótipo "RF16 – Cadastrar Empréstimos"
+FICA: "RF14 – Registrar Empréstimo"
+
+4.2
+ONDE: protótipo de Login
+FICA: conferir se tem os links "Esqueceu a senha?" e "Cadastrar Conta" (o sistema tem os dois).
+
+
+---------------------------------------------------------------------------
+5. CASOS DE USO EXPANDIDOS
+---------------------------------------------------------------------------
+
+CSU02 — Cadastrar Conta
+5.1
+ONDE: passo 2 do fluxo principal
+FICA: "O sistema exibe o formulário de cadastro com os campos Nome, CPF, Data de Admissão, Telefone,
+E-mail, Senha e Confirmação de senha."
+5.2
+ONDE: novo fluxo alternativo
+FICA: "FA4 – Senhas diferentes: o funcionário informa senha e confirmação diferentes; o sistema informa
+que as senhas não conferem."
+
+CSU03 — Visualizar Dashboard
+5.3
+ONDE: fluxo principal — acrescentar
+FICA: "O sistema apresenta a quantidade de livros e de exemplares cadastrados."
+
+CSU05 — Cadastrar Usuário
+5.4
+ONDE: passo 4
+ESTÁ: "O funcionário informa Nome, E-mail, CPF, Matrícula e Telefone."
+FICA: "O funcionário informa Nome, E-mail, Matrícula e Telefone."
+5.5
+ONDE: novo fluxo alternativo
+FICA: "FA4 – Matrícula já cadastrada: o sistema informa que a matrícula já existe e impede o cadastro."
+
+CSU06 — Consultar Usuário
+5.6
+ONDE: passos 1 e 2
+ESTÁ: "acessa "Usuários" no menu lateral" e "seleciona "Consultar Usuário"".
+FICA: "O funcionário acessa a opção "Usuários" no menu lateral." (a lista abre direto; remover o passo 2).
+
+CSU07 — Cadastrar Livro
+5.7
+ONDE: passo 4
+ESTÁ: "O funcionário informa título, autor, editora, sinopse, ano de publicação e ISBN."
+FICA: "O funcionário informa título, autor, editora, gênero, sinopse, ano de publicação e ISBN."
+5.8
+ONDE: fim do fluxo principal — acrescentar
+FICA: "O sistema pergunta se o funcionário deseja cadastrar um exemplar do livro; em caso afirmativo,
+abre o cadastro de exemplar com o livro já selecionado."
+
+CSU08 — Consultar Acervo
+5.9
+ONDE: passo "O funcionário pode alterar a situação do exemplar para "Perdido", "Danificado" ou "Descartado"."
+FICA: "O funcionário pode alterar a situação do exemplar para "Perdido", "Danificado", "Descartado" ou
+"Disponível"."
+5.10
+ONDE: novo fluxo alternativo
+FICA: "FA4 – Exemplar emprestado: o sistema impede a alteração manual da situação e informa que é
+necessário registrar a devolução."
+
+CSU09 — Cadastrar Exemplar
+5.11
+ONDE: passo 5
+ESTÁ: "O funcionário informa a localização do exemplar, incluindo estante, prateleira e setor."
+FICA: "O funcionário seleciona a localização do exemplar (setor, estante e prateleira) e, quando
+aplicável, a aquisição relacionada."
+
+CSU10 — Registrar Aquisição
+5.12
+ONDE: FA1, passo 2
+FICA: "...campos para fornecedor, modalidade de compra, número do processo ou licitação, valor, data e
+observações."
+5.13
+ONDE: FA6, passo 3
+ESTÁ: "O funcionário informa estante, prateleira e posição."
+FICA: "O funcionário seleciona a localização (setor, estante e prateleira)."
+
+CSU12 — Cadastrar Fornecedor
+5.14
+ONDE: passos 1 e 2
+FICA: "1. O funcionário acessa a opção "Fornecedores" no menu lateral.
+       2. O funcionário seleciona "Cadastrar Fornecedor".
+       3. O sistema apresenta o formulário de cadastro do fornecedor." (renumerar os seguintes)
+
+CSU13 — Consultar Fornecedor
+5.15
+ONDE: passo 3
+FICA: "O funcionário pode pesquisar um fornecedor pelo nome, CPF ou CNPJ."
+
+CSU14 — Registrar Empréstimo
+5.16
+ONDE: passo 5
+ESTÁ: "O funcionário seleciona o exemplar físico que será emprestado."
+FICA: "O funcionário pesquisa o exemplar pelo código, título ou ISBN e seleciona o exemplar disponível."
+5.17
+ONDE: após o passo 5 — acrescentar
+FICA: "O sistema sugere a data prevista de devolução (7 dias), que pode ser alterada pelo funcionário."
+
+CSU15 — Registrar Devolução
+5.18
+ONDE: passo 1
+ESTÁ: "O funcionário acessa a opção "Empréstimos" no menu lateral."
+FICA: "O funcionário acessa a opção "Devolução" no menu lateral."
+5.19
+ONDE: após o passo 6 — acrescentar
+FICA: "O sistema apresenta a data de devolução (dia atual, podendo ser alterada) e informa se há atraso
+e a penalidade que será aplicada."
+5.20
+ONDE: FA1 — acrescentar ao final
+FICA: "Se o usuário já possuir penalidade ativa, a nova penalidade começa após o término da atual."
+
+CSU16 — Consultar Empréstimos
+5.21
+ONDE: passo 3
+FICA: "O funcionário pode pesquisar um empréstimo pela matrícula ou nome do usuário, título do livro ou
+código do exemplar."
+5.22
+ONDE: passo 4
+FICA: "O funcionário pode filtrar os empréstimos pela situação: Em aberto, Em dia, Vencido ou Devolvido."
+
+CASOS DE USO NOVOS (se criar RF18, RF19 e RF20)
+5.23
+FICA: criar CSU17 – Gerenciar Gêneros, CSU18 – Gerenciar Localizações e CSU19 – Gerenciar Doadores,
+seguindo o padrão: acessar pelo menu → listar → cadastrar/editar/excluir → validar → mensagem de
+confirmação; FA de exclusão bloqueada quando houver registros vinculados.
+
+DIAGRAMA DE CASO DE USO (Figura do item 4.1)
+5.24
+FICA: incluir os casos de uso novos (CSU17, CSU18, CSU19) ligados ao ator Funcionário.
+
+
+---------------------------------------------------------------------------
+6. DIAGRAMA ENTIDADE-RELACIONAMENTO (Figura 9)
+---------------------------------------------------------------------------
+
+6.1 SUBSTITUIR A FIGURA
+ONDE: Figura 9 – Modelo lógico do banco de dados do sistema BiblioTech
+FICA: trocar a imagem pela nova: modelo-logico-bibliotech.png (na raiz do projeto).
+      Ela já segue o padrão do MySQL Workbench (pé de galinha) e corresponde exatamente ao
+      banco em uso (bibliotech-api/Database/schema.sql).
+      Se preferir gerar pelo Workbench: Database → Reverse Engineer → selecionar o banco
+      "bibliotech" → organizar as tabelas como na imagem → File → Export → PNG.
+
+6.2 TEXTO ANTES DA FIGURA
+ESTÁ: "A Figura 9 apresenta o Modelo Lógico do banco de dados utilizado pelo sistema BiblioTech."
+FICA: "A Figura 9 apresenta o Modelo Lógico do banco de dados utilizado pelo sistema BiblioTech,
+composto por 14 tabelas. O acervo é organizado em Livro (dados bibliográficos), classificado por
+Genero, e Exemplar (cópia física), que possui uma Localizacao (setor, estante e prateleira) e uma
+situação (StatusExemplar), cujas alterações ficam registradas em HistoricoStatusExemplar. As
+entradas de livros são registradas em Aquisicao, que pode ser uma compra, vinculada a um
+Fornecedor, ou uma doação, vinculada a um Doador, e cujos livros e quantidades ficam em
+ItemAquisicao. A circulação é registrada em Emprestimo, que relaciona um Usuario a um único
+Exemplar, e em Penalidade, gerada quando a devolução ocorre com atraso. O Funcionario é
+responsável pelos registros de aquisições, empréstimos, devoluções e alterações de situação."
+
+6.3 TEXTO DEPOIS DA FIGURA (regras de integridade)
+FICA: "Algumas regras de negócio são garantidas pelo próprio banco de dados:
+ a) uma aquisição do tipo Compra exige fornecedor e modalidade de compra; do tipo Doação exige
+    doador; nunca os dois ao mesmo tempo;
+ b) um exemplar só pode ser vinculado a um item de aquisição do mesmo livro (chave estrangeira
+    composta entre Exemplar e ItemAquisicao);
+ c) um exemplar só pode ter um empréstimo ativo por vez;
+ d) cada empréstimo gera no máximo uma penalidade, cujo total de dias é calculado
+    automaticamente (dias de atraso × 2);
+ e) a situação "Vencido" do empréstimo não é armazenada: é calculada comparando a data prevista
+    de devolução com a data atual, evitando informação desatualizada;
+ f) matrícula do usuário, CPF e e-mail do funcionário, CPF/CNPJ de fornecedores e doadores,
+    ISBN do livro e código do exemplar são únicos."
+
+6.4 QUADRO DE RELACIONAMENTOS (opcional, logo após a figura)
+FICA (cada par de tabelas se liga uma única vez):
+ Tabela pai          | Tabela filha              | Cardinalidade | Observação
+ Genero              | Livro                     | 1 : N         | todo livro tem um gênero
+ Livro               | Exemplar                  | 1 : N         | cópias físicas do livro
+ Localizacao         | Exemplar                  | 1 : N         | onde o exemplar fica
+ StatusExemplar      | Exemplar                  | 1 : N         | situação atual
+ Exemplar            | HistoricoStatusExemplar   | 1 : N         | histórico de situações
+ StatusExemplar      | HistoricoStatusExemplar   | 1 : N         | situação registrada
+ Funcionario         | HistoricoStatusExemplar   | 1 : N         | quem alterou
+ Fornecedor          | Aquisicao                 | 0..1 : N      | só em compras
+ Doador              | Aquisicao                 | 0..1 : N      | só em doações
+ Funcionario         | Aquisicao                 | 1 : N         | quem registrou
+ Aquisicao           | ItemAquisicao             | 1 : N         | livros da aquisição
+ Livro               | ItemAquisicao             | 1 : N         | quantidade por livro
+ ItemAquisicao       | Exemplar                  | 0..1 : N      | exemplar lançado pela aquisição
+ Usuario             | Doador                    | 0..1 : 0..1   | doador pode ser usuário
+ Usuario             | Emprestimo                | 1 : N         | quem pegou o livro
+ Exemplar            | Emprestimo                | 1 : N         | 1 exemplar por empréstimo
+ Funcionario         | Emprestimo                | 1 : N         | quem registrou o empréstimo
+ Emprestimo          | Penalidade                | 1 : 0..1      | penalidade por atraso
+
+6.5 MUDANÇAS NO BANCO EM RELAÇÃO À FIGURA 9 ANTIGA
+Usar para conferir a figura nova e, se o documento descrever tabelas/campos em algum ponto,
+corrigir o texto. Fonte oficial: bibliotech-api/Database/schema.sql.
+
+6.5.1  TABELA NOVA — Genero
+ESTÁ: não existe.
+FICA: Genero (id_gen, nome_gen único). Livro.id_gen_fk → Genero (1 gênero : N livros).
+MOTIVO: o gráfico de gêneros do Dashboard (CSU03) e o campo gênero do livro (RF07) dependem dela.
+
+6.5.2  Funcionario
+ESTÁ: sem campos de acesso.
+FICA: + senha_hash_fun, token_reset_fun, token_reset_expira_fun. CPF e e-mail únicos.
+MOTIVO: login (RF01), cadastro de conta (RF02) e "Esqueceu a senha?" (RF03).
+
+6.5.3  Usuario
+ESTÁ: CPF_usu, CEP_usu.
+FICA: removidos. matricula_usu passa a ser única (identificador do usuário). + data_cadastro_usu.
+MOTIVO: alunos/servidores são identificados pela matrícula; CPF e CEP não são usados.
+
+6.5.4  Livro
+ESTÁ: AnoPublicacao_liv YEAR; sem gênero.
+FICA: ano_publicacao_liv SMALLINT; isbn_liv único; titulo até 255 e sinopse até 2000
+      caracteres; + id_gen_fk; + data_cadastro_liv.
+MOTIVO: YEAR não aceita anos anteriores a 1901; ISBN não pode repetir.
+
+6.5.5  Localizacao
+FICA: setor_loc, numero_estante_loc, numero_prateleira_loc; a combinação dos três é única.
+MOTIVO: evitar localização duplicada; padroniza RF9.4 e RF10.16.
+
+6.5.6  StatusExemplar
+FICA: valores fixos — 1 Disponível, 2 Emprestado, 3 Perdido, 4 Danificado, 5 Descartado.
+
+6.5.7  Exemplar
+FICA: codigo_exe único, gerado como E{estante}P{prateleira}-{sequência} (ex.: E01P02-0003);
+      + data_cadastro_exe; ligação opcional com ItemAquisicao por chave composta
+      (id_item_aqui_fk + id_liv_fk).
+MOTIVO: a chave composta impede ligar o exemplar a uma aquisição de outro livro.
+
+6.5.8  HistoricoStatusExemplar
+ESTÁ: data DATE.
+FICA: data_alteracao_his DATETIME; uma única ligação com StatusExemplar (id_sta_exe_fk = situação
+      registrada); + id_fun_fk (quem alterou). A situação anterior é obtida pelo registro anterior
+      do mesmo exemplar (não é gravada de novo).
+MOTIVO: guardar hora da alteração; cada par de tabelas se liga uma única vez.
+
+6.5.9  Fornecedor
+ESTÁ: cnpj_forn, razao_social_forn, nome_fantasia_forn.
+FICA: tipo_pessoa_forn (PF/PJ), cpf_cnpj_forn (único), nome_forn.
+MOTIVO: o RF12 pede "CPF ou CNPJ".
+
+6.5.10 Doador
+FICA: tipo_pessoa_doa (PF/PJ), cpf_cnpj_doa (único); id_usu_fk opcional e único
+      (um usuário só pode ser um doador — 1 : 0..1).
+
+6.5.11 Aquisicao
+FICA: + valor_aqui. Regra no banco: Compra exige fornecedor e modalidade; Doação exige doador;
+      nunca os dois.
+MOTIVO: valor está no protótipo; regra garante consistência compra/doação.
+
+6.5.12 ItemAquisicao
+FICA: quantidade maior que zero; o mesmo livro aparece uma única vez por aquisição.
+
+6.5.13 Emprestimo
+ESTÁ: Status_emp com "Vencido".
+FICA: status_emp aceita só Ativo ou Devolvido ("Vencido" é calculado: Ativo com data prevista
+      menor que hoje). Um exemplar só pode ter 1 empréstimo ativo (garantido pelo banco).
+      Uma única ligação com Funcionario (quem registrou o empréstimo).
+MOTIVO: evitar situação desatualizada e empréstimo duplicado do mesmo exemplar.
+
+6.5.14 Penalidade
+ESTÁ: id_usu_fk; relação N com Emprestimo.
+FICA: id_usu_fk removido (o usuário vem pelo empréstimo); no máximo 1 penalidade por empréstimo
+      (1 : 0..1); dias_penalidade_pen calculado automaticamente (dias de atraso × 2).
+MOTIVO: remover redundância.
