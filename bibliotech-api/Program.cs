@@ -1,70 +1,93 @@
-using ApiLocadora.DataContexts;
-using ApiLocadora.Services;
+using System.Text;
+using BiblioTech.Api.Data;
+using BiblioTech.Api.Infra;
+using BiblioTech.Api.Services;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using System.Text.Json.Serialization;
+using Microsoft.IdentityModel.Tokens;
+using Microsoft.OpenApi.Models;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-builder.Services.AddAutoMapper(typeof(MapperProfile));
+var connectionString = builder.Configuration.GetConnectionString("default")!;
+builder.Services.AddDbContext<AppDbContext>(o => o.UseMySql(connectionString, new MySqlServerVersion(new Version(8, 4)), m => m.UseQuerySplittingBehavior(QuerySplittingBehavior.SplitQuery)));
 
-builder.Services.AddControllers().AddJsonOptions(x =>
-{
-    x.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles;
-    x.JsonSerializerOptions.WriteIndented = true;
-});
+builder.Services.AddControllers().ConfigureApiBehaviorOptions(o =>
+    o.InvalidModelStateResponseFactory = _ => new BadRequestObjectResult(new { mensagem = "Dados enviados em formato inválido." }));
 
-builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen(options =>
+var chave = builder.Configuration["Jwt:Chave"];
+if (string.IsNullOrWhiteSpace(chave) || chave.Length < 32)
+    throw new InvalidOperationException("Configure Jwt:Chave com pelo menos 32 caracteres.");
+
+builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer(o =>
 {
-    options.SwaggerDoc("v1", new Microsoft.OpenApi.Models.OpenApiInfo
+    o.TokenValidationParameters = new TokenValidationParameters
     {
-        Title = "API BiblioTech",  // Título que você deseja
-        Version = "v1",
-        Description = "API para sistema de biblioteca"
-    });
-});
-
-
-// Configura��o do banco
-var connectionString = builder.Configuration.GetConnectionString("default");
-
-builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString))
-);
-
-// Configura��o do CORS correta
-builder.Services.AddCors(options =>
-{
-    options.AddPolicy("AllowFrontend", policy =>
+        ValidIssuer = "bibliotech",
+        ValidAudience = "bibliotech",
+        IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(chave)),
+        ClockSkew = TimeSpan.FromMinutes(1)
+    };
+    o.Events = new JwtBearerEvents
     {
-        policy
-            .WithOrigins("http://localhost:5173") // Frontend local
-            .AllowAnyMethod()
-            .AllowAnyHeader();
-    });
+        OnChallenge = async ctx =>
+        {
+            ctx.HandleResponse();
+            ctx.Response.StatusCode = 401;
+            await ctx.Response.WriteAsJsonAsync(new { mensagem = "Sessão expirada. Faça login novamente." });
+        }
+    };
 });
+builder.Services.AddAuthorization();
 
-// Inje��o de depend�ncia
-builder.Services.AddScoped<ClienteService>();
-builder.Services.AddScoped<EmprestimoService>();
-builder.Services.AddScoped<EstoqueService>();
-builder.Services.AddScoped<FornecedorService>();
+builder.Services.AddCors(o => o.AddDefaultPolicy(p =>
+    p.WithOrigins(builder.Configuration.GetSection("Cors").Get<string[]>() ?? ["http://localhost:5173"]).AllowAnyHeader().AllowAnyMethod()));
+
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<UsuarioLogado>();
+builder.Services.AddScoped<EmailService>();
+builder.Services.AddScoped<AuthService>();
+builder.Services.AddScoped<UsuarioService>();
 builder.Services.AddScoped<FuncionarioService>();
 builder.Services.AddScoped<GeneroService>();
+builder.Services.AddScoped<LocalizacaoService>();
+builder.Services.AddScoped<FornecedorService>();
+builder.Services.AddScoped<DoadorService>();
 builder.Services.AddScoped<LivroService>();
+builder.Services.AddScoped<ExemplarService>();
+builder.Services.AddScoped<AquisicaoService>();
+builder.Services.AddScoped<EmprestimoService>();
+builder.Services.AddScoped<PainelService>();
+
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen(o =>
+{
+    o.SwaggerDoc("v1", new OpenApiInfo { Title = "BiblioTech API", Version = "v1" });
+    o.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+    {
+        Type = SecuritySchemeType.Http, Scheme = "bearer", BearerFormat = "JWT", In = ParameterLocation.Header
+    });
+    o.AddSecurityRequirement(new OpenApiSecurityRequirement
+    {
+        [new OpenApiSecurityScheme { Reference = new OpenApiReference { Type = ReferenceType.SecurityScheme, Id = "Bearer" } }] = []
+    });
+});
 
 var app = builder.Build();
 
-// Swagger (opcional)
+await Seed.Executar(app.Services);
+
+app.UseMiddleware<ErroMiddleware>();
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI();
 }
-
-// Aqui aplica a pol�tica CORS correta
-app.UseCors("AllowFrontend");
-
+app.UseCors();
+app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
+app.MapGet("/api/saude", () => Results.Ok(new { status = "ok" }));
+
 app.Run();
