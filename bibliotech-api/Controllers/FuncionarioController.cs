@@ -1,109 +1,31 @@
-using Microsoft.AspNetCore.Http;
+using BiblioTech.Api.Dtos;
+using BiblioTech.Api.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using ApiLocadora.Dtos;
-using ApiLocadora.Models;
-using ApiLocadora.DataContexts;
-using Microsoft.EntityFrameworkCore;
-using ApiLocadora.Services;
 
-namespace ApiLocadora.Controllers
+namespace BiblioTech.Api.Controllers;
+
+[ApiController]
+[Authorize]
+[Route("api/funcionarios")]
+public class FuncionarioController(FuncionarioService service) : ControllerBase
 {
-    [Route("funcionarios")]
-    [ApiController]
-    public class FuncionarioController : ControllerBase
+    [HttpGet]
+    public async Task<IActionResult> Listar(string? busca) => Ok(await service.Listar(busca));
+
+    [HttpGet("{id:int}")]
+    public async Task<IActionResult> Obter(int id) => Ok(await service.Obter(id));
+
+    [HttpPost]
+    public async Task<IActionResult> Criar(RegistrarRequest req) => StatusCode(201, await service.Criar(req));
+
+    [HttpPut("{id:int}")]
+    public async Task<IActionResult> Atualizar(int id, RegistrarRequest req) => Ok(await service.Atualizar(id, req));
+
+    [HttpDelete("{id:int}")]
+    public async Task<IActionResult> Excluir(int id)
     {
-        private readonly FuncionarioService _service;
-
-        public FuncionarioController(FuncionarioService service)
-        {
-            _service = service;
-        }
-
-        [HttpGet]
-        public async Task<IActionResult> GetAll()
-        {
-            var listaFuncionarios = await _service.GetAll();
-
-            return Ok(listaFuncionarios);
-        }
-
-        [HttpGet("{id}")]
-        public async Task<IActionResult> GetOne(int id)
-        {
-            try
-            {
-                var funcionario = await _service.GetOneById(id);
-
-                if (funcionario is null)
-                {
-                    return NotFound("Informacao nao encontrada!");
-                }
-
-                return Ok(funcionario);
-            }
-            catch (Exception ex)
-            {
-                return Problem(ex.Message);
-            }
-        }
-
-        [HttpPost]
-        public async Task<IActionResult> Post([FromBody] FuncionarioDto item)
-        {
-            try
-            {
-                var funcionario = await _service.Create(item);
-
-                if (funcionario is null)
-                {
-                    return Problem("Ocorreram erros ao salvar!");
-                }
-
-                return Created("", funcionario);
-            }
-            catch (Exception ex)
-            {
-                return Problem(ex.Message);
-            }
-
-        }
-
-        [HttpPut("{id}")]
-        public async Task<IActionResult> Put(int id, [FromBody] FuncionarioDto item)
-        {
-            try
-            {
-                var funcionario = await _service.Update(id, item);
-
-                if (funcionario is null)
-                    return NotFound();
-
-                return Ok(funcionario);
-            }
-            catch (Exception ex)
-            {
-                return Problem(ex.Message);
-            }
-        }
-
-        [HttpDelete("{id}")]
-        public async Task<IActionResult> Delete(int id)
-        {
-            try
-            {
-                var funcionario = await _service.Delete(id);
-
-                if (funcionario is null)
-                {
-                    return NotFound("Funcionario não encontrado!");
-                }
-
-                return NoContent();
-            }
-            catch (Exception ex)
-            {
-                return Problem(ex.Message);
-            }
-        }
+        await service.Excluir(id);
+        return NoContent();
     }
 }

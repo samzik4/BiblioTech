@@ -1,183 +1,90 @@
-
-using ApiLocadora.DataContexts;
-using ApiLocadora.Dtos;
-using ApiLocadora.Models;
-using AutoMapper;
-using Microsoft.AspNetCore.Http.HttpResults;
+using BiblioTech.Api.Data;
+using BiblioTech.Api.Dtos;
+using BiblioTech.Api.Infra;
+using BiblioTech.Api.Models;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using System.Net;
-using System.Windows.Markup;
 
-namespace ApiLocadora.Services
+namespace BiblioTech.Api.Services;
+
+/// <summary>Funcionários são as pessoas que acessam o sistema (login).</summary>
+public class FuncionarioService(AppDbContext db, UsuarioLogado logado)
 {
-    public class FuncionarioService
+    private readonly PasswordHasher<Funcionario> _hasher = new();
+
+    public async Task<List<FuncionarioResponse>> Listar(string? busca)
     {
-        private readonly AppDbContext _context;
-
-        private readonly IMapper _mapper;
-
-        public FuncionarioService(AppDbContext context, IMapper mapper)
+        var query = db.Funcionarios.AsQueryable();
+        if (!string.IsNullOrWhiteSpace(busca))
         {
-            _context = context;
-            _mapper = mapper;
+            var termo = busca.Trim();
+            var digitos = new string(termo.Where(char.IsDigit).ToArray());
+            query = query.Where(f => f.Nome.Contains(termo) || f.Email.Contains(termo) || (digitos != "" && f.Cpf.Contains(digitos)));
         }
-
-        public async Task<ICollection<object>> GetAll()
-    {
-        var list = await _context.Funcionarios
-            .Include(f => f.Emprestimos)
-            .Select(f => new
-            {
-                f.Id,
-                f.Nome,
-                f.Cpf,
-                f.Cargo,
-                f.Telefone,
-                f.Email,
-                f.Cep,
-                f.Rua,
-                f.Bairro,
-                f.Numero,
-                f.Estado,
-                f.Cidade,
-                f.DataAdmissao,
-                Emprestimos = f.Emprestimos.Select(e => new
-                {
-                    e.Id,
-                    e.Status
-                }).ToList()
-            })
+        return await query.OrderBy(f => f.Nome)
+            .Select(f => new FuncionarioResponse(f.Id, f.Nome, f.Cpf, f.DataAdmissao, f.Telefone, f.Email))
             .ToListAsync();
-
-        return list.Cast<object>().ToList();
     }
 
-    public async Task<object?> GetOneById(int id)
+    public async Task<FuncionarioResponse> Obter(int id)
     {
-        return await _context.Funcionarios
-            .Include(f => f.Emprestimos)
-            .Where(x => x.Id == id)
-            .Select(f => new
-            {
-                f.Id,
-                f.Nome,
-                f.Cpf,
-                f.Cargo,
-                f.Telefone,
-                f.Email,
-                f.Cep,
-                f.Rua,
-                f.Bairro,
-                f.Numero,
-                f.Estado,
-                f.Cidade,
-                f.DataAdmissao,
-                Emprestimos = f.Emprestimos.Select(e => new
-                {
-                    e.Id,
-                    e.Status
-                }).ToList()
-            })
-            .SingleOrDefaultAsync();
+        var f = await db.Funcionarios.FindAsync(id) ?? throw RegraException.NaoEncontrado("Funcionário");
+        return ParaResponse(f);
     }
 
-    public async Task<object?> Create(FuncionarioDto funcionario)
+    public async Task<FuncionarioResponse> Criar(RegistrarRequest req)
     {
-        try
-        {
-            var newFuncionario = _mapper.Map<Funcionario>(funcionario);
-
-            await _context.Funcionarios.AddAsync(newFuncionario);
-            await _context.SaveChangesAsync();
-
-            return await GetOneById(newFuncionario.Id);
-        }   
-        catch (Exception)
-        { 
-            throw;
-        }
+        var funcionario = new Funcionario();
+        await Preencher(funcionario, req, senhaObrigatoria: true);
+        db.Funcionarios.Add(funcionario);
+        await db.SaveChangesAsync();
+        return ParaResponse(funcionario);
     }
-    
-    public async Task<object?> Update(int id, FuncionarioDto funcionario)
+
+    public async Task<FuncionarioResponse> Atualizar(int id, RegistrarRequest req)
     {
-        try
-        {
-            var _funcionario = await _context.Funcionarios
-                .Include(f => f.Emprestimos)
-                .SingleOrDefaultAsync(x => x.Id == id);
-
-            if (_funcionario is null)
-            {
-                return null;
-            }
-
-            _funcionario.Nome = funcionario.Nome;
-            _funcionario.Cpf = funcionario.Cpf;
-            _funcionario.Cargo = funcionario.Cargo;
-            _funcionario.Telefone = funcionario.Telefone;
-            _funcionario.Email = funcionario.Email;
-            _funcionario.Cep = funcionario.Cep;
-            _funcionario.Rua = funcionario.Rua;
-            _funcionario.Bairro = funcionario.Bairro;
-            _funcionario.Numero = funcionario.Numero;
-            _funcionario.Estado = funcionario.Estado;
-            _funcionario.Cidade = funcionario.Cidade;
-            
-            _context.Funcionarios.Update(_funcionario);
-            await _context.SaveChangesAsync();
-
-            return await GetOneById(_funcionario.Id);
-        }
-        catch (Exception)
-        {
-            throw;
-        }
+        var funcionario = await db.Funcionarios.FindAsync(id) ?? throw RegraException.NaoEncontrado("Funcionário");
+        await Preencher(funcionario, req, senhaObrigatoria: false);
+        await db.SaveChangesAsync();
+        return ParaResponse(funcionario);
     }
 
-    public async Task<object?> Delete(int id)
+    public async Task Excluir(int id)
     {
-        try
-        {
-            var funcionario = await _context.Funcionarios
-                .Include(f => f.Emprestimos)
-                .SingleOrDefaultAsync(x => x.Id == id);
-
-            if (funcionario is null)
-            {
-                return null;
-            }
-
-            _context.Funcionarios.Remove(funcionario);
-            await _context.SaveChangesAsync();
-
-            return new
-            {
-                funcionario.Id,
-                funcionario.Nome,
-                funcionario.Cpf,
-                funcionario.Cargo,
-                funcionario.Telefone,
-                funcionario.Email,
-                funcionario.Cep,
-                funcionario.Rua,
-                funcionario.Bairro,
-                funcionario.Numero,
-                funcionario.Estado,
-                funcionario.Cidade,
-                funcionario.DataAdmissao,
-                Emprestimos = funcionario.Emprestimos.Select(e => new
-                {
-                    e.Id,
-                    e.Status
-                }).ToList()
-            };
-        }
-        catch (Exception)
-        {
-            throw;
-        }
+        var funcionario = await db.Funcionarios.FindAsync(id) ?? throw RegraException.NaoEncontrado("Funcionário");
+        if (id == logado.FuncionarioId)
+            throw RegraException.Conflito("Você não pode excluir o próprio acesso.");
+        if (await db.Emprestimos.AnyAsync(e => e.FuncionarioId == id) ||
+            await db.Aquisicoes.AnyAsync(a => a.FuncionarioId == id) ||
+            await db.Historicos.AnyAsync(h => h.FuncionarioId == id))
+            throw RegraException.Conflito("Não é possível excluir: o funcionário possui registros no sistema.");
+        db.Funcionarios.Remove(funcionario);
+        await db.SaveChangesAsync();
     }
 
+    private async Task Preencher(Funcionario f, RegistrarRequest req, bool senhaObrigatoria)
+    {
+        f.Nome = Validar.Obrigatorio(req.Nome, "Nome", 100);
+        f.Cpf = Validar.Cpf(req.Cpf);
+        f.DataAdmissao = req.DataAdmissao ?? throw new RegraException("Data de admissão é obrigatória.");
+        f.Telefone = Validar.Telefone(req.Telefone);
+        f.Email = Validar.Email(req.Email);
+        if (f.DataAdmissao > Hoje.Data)
+            throw new RegraException("Data de admissão não pode ser futura.");
 
+        if (senhaObrigatoria || !string.IsNullOrEmpty(req.Senha))
+        {
+            if (string.IsNullOrEmpty(req.Senha) || req.Senha.Length < 6)
+                throw new RegraException("A senha deve ter pelo menos 6 caracteres.");
+            f.SenhaHash = _hasher.HashPassword(f, req.Senha);
+        }
+
+        if (await db.Funcionarios.AnyAsync(x => x.Cpf == f.Cpf && x.Id != f.Id))
+            throw RegraException.Conflito("CPF já cadastrado.");
+        if (await db.Funcionarios.AnyAsync(x => x.Email == f.Email && x.Id != f.Id))
+            throw RegraException.Conflito("E-mail já cadastrado.");
     }
+
+    private static FuncionarioResponse ParaResponse(Funcionario f) =>
+        new(f.Id, f.Nome, f.Cpf, f.DataAdmissao, f.Telefone, f.Email);
 }
