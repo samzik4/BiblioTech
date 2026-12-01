@@ -1,0 +1,45 @@
+services:
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?defina no .env}
+      MYSQL_DATABASE: bibliotech
+      MYSQL_USER: bibliotech
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?defina no .env}
+      TZ: America/Porto_Velho
+    volumes:
+      - dados:/var/lib/mysql
+      - ./bibliotech-api/Database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "bibliotech", "-p${MYSQL_PASSWORD}"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  api:
+    build: ./bibliotech-api
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ConnectionStrings__default: Server=db;Port=3306;Database=bibliotech;User=bibliotech;Password=${MYSQL_PASSWORD};
+      Jwt__Chave: ${JWT_CHAVE:?defina no .env}
+      UrlFront: ${URL_PUBLICA:-http://localhost}
+      Smtp__Host: ${SMTP_HOST:-}
+      Smtp__Porta: ${SMTP_PORTA:-587}
+      Smtp__Usuario: ${SMTP_USUARIO:-}
+      Smtp__Senha: ${SMTP_SENHA:-}
+      Smtp__Remetente: ${SMTP_REMETENTE:-}
+
+  web:
+    build: ./bibliotech-front
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - "${PORTA:-80}:80"
+
+volumes:
+  dados:
