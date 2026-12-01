@@ -1,120 +1,31 @@
-using Microsoft.AspNetCore.Http;
+using BiblioTech.Api.Dtos;
+using BiblioTech.Api.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using ApiLocadora.Dtos;
-using ApiLocadora.Models;
-using ApiLocadora.DataContexts;
-using Microsoft.EntityFrameworkCore;
-using ApiLocadora.Services;
 
-namespace ApiLocadora.Controllers
+namespace BiblioTech.Api.Controllers;
+
+[ApiController]
+[Authorize]
+[Route("api/generos")]
+public class GeneroController(GeneroService service) : ControllerBase
 {
-        [Route("generos")]
-        [ApiController]
-        public class GeneroController : ControllerBase
-        {
-        private readonly GeneroService _service;
-
-        public GeneroController(GeneroService service)
-        {
-            _service = service;
-        }
-
     [HttpGet]
-        public async Task<IActionResult> GetAll()
-        {
-            try
-            {
-                var listaGeneros = await _service.GetAll();
-                return Ok(listaGeneros);
-            }
-            catch (Exception ex)
-            {
-                return Problem(ex.Message);
-            }
-        }
+    public async Task<IActionResult> Listar() => Ok(await service.Listar());
 
-        [HttpGet("{id}")]
-        public async Task<IActionResult> GetOne(int id)
-        {
-            try
-            {
-                var genero = await _service.GetOneById(id);
+    [HttpGet("{id:int}")]
+    public async Task<IActionResult> Obter(int id) => Ok(await service.Obter(id));
 
-                if (genero is null)
-                {
-                    return NotFound("Informação não encontrada!");
-                }
+    [HttpPost]
+    public async Task<IActionResult> Criar(GeneroRequest req) => StatusCode(201, await service.Salvar(null, req));
 
-                return Ok(genero);
-            }
-            catch (Exception ex)
-            {
-                return Problem(ex.Message);
-            }
-        }
+    [HttpPut("{id:int}")]
+    public async Task<IActionResult> Atualizar(int id, GeneroRequest req) => Ok(await service.Salvar(id, req));
 
-        [HttpPost]
-        public async Task<IActionResult> Post([FromBody] GeneroDto item)
-        {
-            try
-            {
-                var genero = await _service.Create(item);
-
-                if (genero is null)
-                {
-                    return Problem("Ocorreram erros ao salvar!");
-                }
-
-                return Created("", genero);
-            }
-            catch (Exception ex)
-            {
-                return Problem(ex.Message);
-            }
-        }
-
-        [HttpPut("{id}")]
-        public async Task<IActionResult> Put(int id, [FromBody] GeneroDto item)
-        {
-            try
-            {
-                var genero = await _service.Update(id, item);
-
-                if (genero is null)
-                {
-                    return NotFound("Gênero não encontrado!");
-                }
-
-                return Ok(genero);
-            }
-            catch (Exception ex)
-            {
-                return Problem(ex.Message);
-            }
-        }
-
-        [HttpDelete("{id}")]
-        public async Task<IActionResult> Delete(int id)
-        {
-            try
-            {
-                var genero = await _service.Delete(id);
-
-                if (genero is null)
-                {
-                    return NotFound("Gênero não encontrado!");
-                }
-
-                return NoContent();
-            }
-            catch (Exception ex)
-            {
-                return Problem(ex.Message);
-            }
-        }
-
-
-        
-        
+    [HttpDelete("{id:int}")]
+    public async Task<IActionResult> Excluir(int id)
+    {
+        await service.Excluir(id);
+        return NoContent();
     }
 }

@@ -1,147 +1,37 @@
-
-using ApiLocadora.DataContexts;
-using ApiLocadora.Dtos;
-using ApiLocadora.Models;
-using AutoMapper;
-using Microsoft.AspNetCore.Http.HttpResults;
+using BiblioTech.Api.Data;
+using BiblioTech.Api.Dtos;
+using BiblioTech.Api.Infra;
+using BiblioTech.Api.Models;
 using Microsoft.EntityFrameworkCore;
-using System.Net;
-using System.Windows.Markup;
 
-namespace ApiLocadora.Services
+namespace BiblioTech.Api.Services;
+
+public class GeneroService(AppDbContext db)
 {
-    public class GeneroService
+    public Task<List<GeneroResponse>> Listar() =>
+        db.Generos.OrderBy(g => g.Nome).Select(g => new GeneroResponse(g.Id, g.Nome, g.Livros.Count)).ToListAsync();
+
+    public async Task<GeneroResponse> Obter(int id) =>
+        await db.Generos.Where(g => g.Id == id).Select(g => new GeneroResponse(g.Id, g.Nome, g.Livros.Count)).SingleOrDefaultAsync()
+        ?? throw RegraException.NaoEncontrado("Gênero");
+
+    public async Task<GeneroResponse> Salvar(int? id, GeneroRequest req)
     {
-        private readonly AppDbContext _context;
-
-        private readonly IMapper _mapper;
-
-        public GeneroService(AppDbContext context, IMapper mapper)
-        {
-            _context = context;
-            _mapper = mapper;
-        }
-
-        public async Task<ICollection<object>> GetAll()
-    {
-        var list = await _context.Generos
-            .Include(e => e.Livros)
-            .Select(g => new
-            {
-                g.Id,
-                g.Nome,
-                g.Descricao,
-                Livros = g.Livros.Select(l => new
-                {
-                    l.Id,
-                    l.Titulo
-                }).ToList()
-            })
-            .ToListAsync();
-
-        return list.Cast<object>().ToList();
+        var genero = id is null ? new Genero() : await db.Generos.FindAsync(id) ?? throw RegraException.NaoEncontrado("Gênero");
+        genero.Nome = Validar.Obrigatorio(req.Nome, "Nome", 60);
+        if (await db.Generos.AnyAsync(g => g.Nome == genero.Nome && g.Id != genero.Id))
+            throw RegraException.Conflito("Gênero já cadastrado.");
+        if (id is null) db.Generos.Add(genero);
+        await db.SaveChangesAsync();
+        return await Obter(genero.Id);
     }
 
-    public async Task<object?> GetOneById(int id)
+    public async Task Excluir(int id)
     {
-        return await _context.Generos
-            .Include(e => e.Livros)
-            .Where(x => x.Id == id)
-            .Select(g => new
-            {
-                g.Id,
-                g.Nome,
-                g.Descricao,
-                Livros = g.Livros.Select(l => new
-                {
-                    l.Id,
-                    l.Titulo
-                }).ToList()
-            })
-            .SingleOrDefaultAsync();
-    }
-
-    public async Task<object?> Create(GeneroDto genero)
-    {
-        try
-        {
-            var newGenero = _mapper.Map<Genero>(genero);
-
-            await _context.Generos.AddAsync(newGenero);
-            await _context.SaveChangesAsync();
-
-            return await GetOneById(newGenero.Id);
-        }   
-        catch (Exception)
-        { 
-            throw;
-        }
-    }
-    
-    public async Task<object?> Update(int id, GeneroDto genero)
-    {
-        try
-        {
-            var _genero = await _context.Generos
-                .Include(g => g.Livros)
-                .SingleOrDefaultAsync(x => x.Id == id);
-
-            if (_genero is null)
-            {
-                return null;
-            }
-
-            _genero.Nome = genero.Nome;
-            _genero.Descricao = genero.Descricao;
-            
-            _context.Generos.Update(_genero);
-            await _context.SaveChangesAsync();
-
-            return await GetOneById(_genero.Id);
-        }
-        catch (Exception)
-        {
-            throw;
-        }
-    }
-
-    public async Task<object?> Delete(int id)
-    {
-        try
-        {
-            var genero = await _context.Generos
-                .Include(g => g.Livros)
-                .SingleOrDefaultAsync(x => x.Id == id);
-
-            if (genero is null)
-            {
-                return null;
-            }
-
-            _context.Generos.Remove(genero);
-            await _context.SaveChangesAsync();
-
-            return new
-            {
-                genero.Id,
-                genero.Nome,
-                genero.Descricao,
-                Livros = genero.Livros.Select(l => new
-                {
-                    l.Id,
-                    l.Titulo
-                }).ToList()
-            };
-        }
-        catch (Exception)
-        {
-            throw;
-        }
-    }
-
-    
-
-
-
+        var genero = await db.Generos.FindAsync(id) ?? throw RegraException.NaoEncontrado("Gênero");
+        if (await db.Livros.AnyAsync(l => l.GeneroId == id))
+            throw RegraException.Conflito("Não é possível excluir: existem livros cadastrados com este gênero.");
+        db.Generos.Remove(genero);
+        await db.SaveChangesAsync();
     }
 }
