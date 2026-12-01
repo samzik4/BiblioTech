@@ -1,0 +1,353 @@
+.table td,
+.table th {
+  vertical-align: middle;
+}
+.table td {
+  white-space: normal;
+}
+.form-control,
+.form-control:focus,
+select.form-control {
+  color: #fff;
+}
+select.form-control option {
+  background: #2a3038;
+}
+.form-control[readonly] {
+  background-color: #1f2229;
+}
+label .obrigatorio {
+  color: #fc424a;
+}
+.modal {
+  overflow-y: auto;
+}
+.modal-content {
+  background-color: #191c24;
+}
+.card-indicador .valor {
+  font-size: 2.4rem;
+  font-weight: 600;
+}
+.cursor {
+  cursor: pointer;
+}
+.vazio {
+  padding: 2rem 0;
+  text-align: center;
+  color: #6c7293;
+}
+@media print {
+  .sidebar,
+  .navbar,
+  .footer,
+  .nao-imprimir,
+  .modal-backdrop {
+    display: none !important;
+  }
+  .modal {
+    position: static !important;
+  }
+  .modal-dialog {
+    max-width: 100% !important;
+    margin: 0 !important;
+  }
+  .modal-content,
+  .modal-content * {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .page-body-wrapper,
+  .main-panel {
+    display: none !important;
+  }
+}
+.botoes {
+  gap: 8px;
+}
+
+/* Tabelas compactas */
+.table th,
+.table td {
+  padding: 0.55rem 0.75rem;
+  line-height: 1.3;
+}
+.table thead th {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #6c7293;
+}
+
+/* Botões de ação nas tabelas */
+.acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+}
+.btn-acao {
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.btn-acao i {
+  margin: 0;
+}
+.btn-acao.info {
+  color: #8f5fe8;
+}
+.btn-acao.sucesso {
+  color: #00d25b;
+}
+.btn-acao.perigo {
+  color: #fc424a;
+}
+.btn-acao.aviso {
+  color: #ffab00;
+}
+.btn-acao:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+.btn-devolver {
+  padding: 0.3rem 0.7rem;
+}
+
+/* Botões principais (cadastrar, editar, salvar) */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 8px;
+  font-weight: 500;
+}
+.btn-primary i {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+/* Modais de confirmação/erro (SweetAlert) */
+.swal2-popup.bt-modal {
+  padding: 1.5rem 1.25rem 1.25rem;
+  border-radius: 18px;
+  border: 1px solid #2c2e33;
+}
+/* Ícone menor: todo o desenho do SweetAlert é em "em", então basta reduzir a fonte */
+.swal2-icon.bt-modal-icone {
+  font-size: 0.6rem;
+  margin: 0.25rem auto 0.9rem;
+}
+.swal2-title.bt-modal-titulo {
+  padding: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+.swal2-html-container.bt-modal-texto {
+  margin: 0.4rem 0 0;
+  padding: 0;
+  font-size: 0.875rem;
+  color: #a1a6c0;
+}
+.swal2-actions.bt-modal-acoes {
+  margin-top: 1.25rem;
+  gap: 0.5rem;
+}
+.bt-modal-btn {
+  height: 34px;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: filter 0.15s ease, background-color 0.15s ease;
+}
+.bt-modal-btn:hover {
+  filter: brightness(1.1);
+}
+.bt-modal-cancelar {
+  background: rgba(252, 66, 74, 0.12);
+  color: #fc424a;
+}
+.bt-modal-cancelar:hover {
+  background: #fc424a;
+  color: #fff;
+}
+.bt-modal-confirmar {
+  background: #0090e7;
+  color: #fff;
+}
+.bt-modal-perigo {
+  background: #fc424a;
+  color: #fff;
+}
+
+/* Botão Cancelar padrão (formulários e modais) */
+.btn.btn-cancelar {
+  border: 0;
+  border-radius: 8px;
+  background: rgba(252, 66, 74, 0.12);
+  color: #fc424a;
+  font-weight: 500;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+.btn.btn-cancelar:hover,
+.btn.btn-cancelar:focus {
+  background: #fc424a;
+  color: #fff;
+  box-shadow: none;
+}
+
+/* Botões secundários (Voltar) no mesmo formato */
+.btn.btn-secondary {
+  border-radius: 8px;
+}
+
+/* Modais com borda mais arredondada */
+.modal-content {
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+/* Notificações (toast) com cor por tipo */
+.swal2-popup.swal2-toast.bt-toast {
+  width: auto;
+  max-width: 340px;
+  border-radius: 10px;
+  padding: 0.5rem 0.9rem 0.5rem 0.7rem;
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+.swal2-popup.swal2-toast.bt-toast .swal2-title {
+  margin: 0 0 0 0.55rem;
+  padding: 0;
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+.swal2-toast.bt-toast .swal2-icon {
+  font-size: 0.62rem;
+  margin: 0;
+}
+.swal2-popup.swal2-toast.bt-toast.swal2-icon-success {
+  background: #00a84f;
+}
+.swal2-popup.swal2-toast.bt-toast.swal2-icon-info,
+.swal2-popup.swal2-toast.bt-toast.swal2-icon-question {
+  background: #0090e7;
+}
+.swal2-popup.swal2-toast.bt-toast.swal2-icon-warning {
+  background: #e69500;
+}
+.swal2-popup.swal2-toast.bt-toast.swal2-icon-error {
+  background: #e5343d;
+}
+/* Ícone branco sobre o fundo colorido */
+.swal2-toast.bt-toast .swal2-icon {
+  border-color: rgba(255, 255, 255, 0.85) !important;
+  color: #fff !important;
+}
+.swal2-toast.bt-toast .swal2-icon [class^='swal2-success-line'],
+.swal2-toast.bt-toast .swal2-icon [class^='swal2-x-mark-line'] {
+  background-color: #fff !important;
+}
+.swal2-toast.bt-toast .swal2-success-ring {
+  border-color: rgba(255, 255, 255, 0.4) !important;
+}
+.swal2-toast.bt-toast .swal2-success-circular-line-left,
+.swal2-toast.bt-toast .swal2-success-circular-line-right,
+.swal2-toast.bt-toast .swal2-success-fix {
+  background-color: transparent !important;
+}
+.swal2-toast.bt-toast .swal2-timer-progress-bar {
+  background: rgba(255, 255, 255, 0.45);
+}
+
+/* Remove altura mínima herdada do tema */
+.swal2-popup.bt-modal {
+  min-height: 0;
+}
+.bt-modal-neutro {
+  background: rgba(255, 255, 255, 0.06);
+  color: #c4c8dc;
+}
+.bt-modal-neutro:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Toast: ícone + texto alinhados à esquerda e centralizados na vertical */
+.swal2-popup.swal2-toast.bt-toast {
+  display: flex !important;
+  align-items: center;
+  justify-content: flex-start;
+}
+.swal2-popup.swal2-toast.bt-toast .swal2-title {
+  line-height: 1.3;
+  text-align: left;
+}
+
+/* Botão secundário (Voltar) escuro, no tom do sistema */
+.btn.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 0;
+  background: rgba(255, 255, 255, 0.07);
+  color: #c4c8dc;
+  font-weight: 500;
+}
+.btn.btn-secondary:hover,
+.btn.btn-secondary:focus {
+  background: rgba(255, 255, 255, 0.13);
+  color: #fff;
+  box-shadow: none;
+}
+.btn.btn-secondary i {
+  margin: 0;
+}
+
+/* Selos do tema (badge-outline-*) compactos, no mesmo estilo do SeloSituacao */
+.badge[class*='badge-outline-'] {
+  padding: 0.15rem 0.55rem;
+  border: 0;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.4;
+  vertical-align: middle;
+}
+.badge.badge-outline-info,
+.badge.badge-outline-primary {
+  background: rgba(0, 144, 231, 0.14);
+  color: #4fb3f6;
+}
+.badge.badge-outline-danger {
+  background: rgba(252, 66, 74, 0.14);
+  color: #fc424a;
+}
+.badge.badge-outline-success {
+  background: rgba(0, 210, 91, 0.14);
+  color: #00d25b;
+}
+.badge.badge-outline-warning {
+  background: rgba(255, 171, 0, 0.14);
+  color: #ffab00;
+}
+
+/* Colunas numéricas centralizadas e de largura fixa; ações com largura fixa */
+.table .col-num {
+  width: 130px;
+  text-align: center;
+}
+.table .col-acoes {
+  width: 120px;
+}
