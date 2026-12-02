@@ -1,3 +1,4 @@
+using static BiblioTech.Api.Infra.Texto;
 using BiblioTech.Api.Data;
 using BiblioTech.Api.Dtos;
 using BiblioTech.Api.Infra;
@@ -43,8 +44,9 @@ public class FornecedorService(AppDbContext db)
     public async Task Excluir(int id)
     {
         var f = await db.Fornecedores.FindAsync(id) ?? throw RegraException.NaoEncontrado("Fornecedor");
-        if (await db.Aquisicoes.AnyAsync(a => a.FornecedorId == id))
-            throw RegraException.Conflito("Não é possível excluir: o fornecedor possui aquisições registradas.");
+        var compras = await db.Aquisicoes.CountAsync(a => a.FornecedorId == id);
+        if (compras > 0)
+            throw RegraException.Conflito($"Não é possível excluir: o fornecedor possui {Qtd(compras, "aquisição registrada", "aquisições registradas")}.");
         db.Fornecedores.Remove(f);
         await db.SaveChangesAsync();
     }

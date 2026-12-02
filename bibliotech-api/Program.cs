@@ -31,6 +31,14 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJw
     };
     o.Events = new JwtBearerEvents
     {
+        OnTokenValidated = async ctx =>
+        {
+            // Funcionário inativado perde o acesso na hora, mesmo com token ainda válido
+            var id = ctx.Principal?.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+            var db = ctx.HttpContext.RequestServices.GetRequiredService<AppDbContext>();
+            if (!int.TryParse(id, out var funcionarioId) || !await db.Funcionarios.AnyAsync(f => f.Id == funcionarioId && f.Ativo))
+                ctx.Fail("Acesso inativo.");
+        },
         OnChallenge = async ctx =>
         {
             ctx.HandleResponse();

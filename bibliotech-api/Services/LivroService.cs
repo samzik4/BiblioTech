@@ -1,3 +1,4 @@
+using static BiblioTech.Api.Infra.Texto;
 using System.Linq.Expressions;
 using BiblioTech.Api.Data;
 using BiblioTech.Api.Dtos;
@@ -52,10 +53,12 @@ public class LivroService(AppDbContext db, ExemplarService exemplares)
     public async Task Excluir(int id)
     {
         var livro = await db.Livros.FindAsync(id) ?? throw RegraException.NaoEncontrado("Livro");
-        if (await db.Exemplares.AnyAsync(e => e.LivroId == id))
-            throw RegraException.Conflito("Não é possível excluir: o livro possui exemplares cadastrados.");
-        if (await db.ItensAquisicao.AnyAsync(i => i.LivroId == id))
-            throw RegraException.Conflito("Não é possível excluir: o livro está vinculado a uma aquisição.");
+        var exemplares = await db.Exemplares.CountAsync(e => e.LivroId == id);
+        if (exemplares > 0)
+            throw RegraException.Conflito($"Não é possível excluir: o livro possui {Qtd(exemplares, "exemplar cadastrado", "exemplares cadastrados")}.");
+        var aquisicoes = await db.ItensAquisicao.CountAsync(i => i.LivroId == id);
+        if (aquisicoes > 0)
+            throw RegraException.Conflito($"Não é possível excluir: o livro está em {Qtd(aquisicoes, "aquisição", "aquisições")}.");
         db.Livros.Remove(livro);
         await db.SaveChangesAsync();
     }

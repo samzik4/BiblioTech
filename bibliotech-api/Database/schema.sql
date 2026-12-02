@@ -12,6 +12,7 @@ CREATE TABLE Funcionario (
     senha_hash_fun         VARCHAR(255) NOT NULL,
     token_reset_fun        VARCHAR(255) NULL,
     token_reset_expira_fun DATETIME     NULL,
+    ativo_fun              BOOLEAN      NOT NULL DEFAULT TRUE,
     CONSTRAINT uq_fun_cpf   UNIQUE (cpf_fun),
     CONSTRAINT uq_fun_email UNIQUE (email_fun)
 );

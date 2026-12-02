@@ -1,5 +1,6 @@
 <template>
   <div class="acoes">
+    <slot />
     <button v-if="ver" type="button" class="btn-acao info" :title="gerenciar ? 'Gerenciar' : 'Visualizar'" @click="emit('ver')">
       <i class="mdi" :class="gerenciar ? 'mdi-folder-open-outline' : 'mdi-eye-outline'"></i>
     </button>

@@ -25,11 +25,14 @@ public class AuthController(AuthService service, UsuarioLogado logado, IConfigur
         return Ok(new { mensagem = "Se o e-mail estiver cadastrado, você receberá as instruções para redefinir a senha." });
     }
 
+    [HttpGet("definir-senha/{token}")]
+    public Task<DefinirSenhaInfoResponse> InfoLinkSenha(string token) => service.InfoLinkSenha(token);
+
     [HttpPost("redefinir-senha")]
     public async Task<IActionResult> RedefinirSenha(RedefinirSenhaRequest req)
     {
-        await service.RedefinirSenha(req);
-        return Ok(new { mensagem = "Senha redefinida com sucesso." });
+        var email = await service.RedefinirSenha(req);
+        return Ok(new { mensagem = "Senha definida com sucesso.", email });
     }
 
     [Authorize]

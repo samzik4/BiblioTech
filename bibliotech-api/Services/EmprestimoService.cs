@@ -49,9 +49,9 @@ public class EmprestimoService(AppDbContext db, ExemplarService exemplares, Usua
     public async Task<EmprestimoResponse> Criar(EmprestimoRequest req)
     {
         var hoje = Hoje.Data;
-        var usuarioId = req.UsuarioId ?? throw new RegraException("Informe o usuário (matrícula).");
+        var usuarioId = req.UsuarioId ?? throw new RegraException("Selecione o aluno.");
         var exemplarId = req.ExemplarId ?? throw new RegraException("Selecione o exemplar.");
-        var usuario = await db.Usuarios.FindAsync(usuarioId) ?? throw RegraException.NaoEncontrado("Usuário");
+        var usuario = await db.Usuarios.FindAsync(usuarioId) ?? throw RegraException.NaoEncontrado("Aluno");
 
         var ativos = await db.Emprestimos.CountAsync(e => e.UsuarioId == usuarioId && e.Status == Emprestimo.Ativo);
         if (ativos >= LimiteAtivos)

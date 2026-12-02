@@ -1,3 +1,4 @@
+using static BiblioTech.Api.Infra.Texto;
 using BiblioTech.Api.Data;
 using BiblioTech.Api.Dtos;
 using BiblioTech.Api.Infra;
@@ -109,8 +110,9 @@ public class AquisicaoService(AppDbContext db, ExemplarService exemplares, Usuar
     public async Task Excluir(int id)
     {
         var aquisicao = await db.Aquisicoes.FindAsync(id) ?? throw RegraException.NaoEncontrado("Aquisição");
-        if (await db.Exemplares.AnyAsync(e => e.ItemAquisicao!.AquisicaoId == id))
-            throw RegraException.Conflito("Não é possível excluir: já existem exemplares lançados para esta aquisição.");
+        var lancados = await db.Exemplares.CountAsync(e => e.ItemAquisicao!.AquisicaoId == id);
+        if (lancados > 0)
+            throw RegraException.Conflito($"Não é possível excluir: esta aquisição já tem {Qtd(lancados, "exemplar lançado", "exemplares lançados")}.");
         db.Aquisicoes.Remove(aquisicao);
         await db.SaveChangesAsync();
     }

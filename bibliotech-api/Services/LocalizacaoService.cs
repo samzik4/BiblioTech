@@ -1,3 +1,4 @@
+using static BiblioTech.Api.Infra.Texto;
 using BiblioTech.Api.Data;
 using BiblioTech.Api.Dtos;
 using BiblioTech.Api.Infra;
@@ -41,8 +42,9 @@ public class LocalizacaoService(AppDbContext db)
     public async Task Excluir(int id)
     {
         var loc = await db.Localizacoes.FindAsync(id) ?? throw RegraException.NaoEncontrado("Localização");
-        if (await db.Exemplares.AnyAsync(e => e.LocalizacaoId == id))
-            throw RegraException.Conflito("Não é possível excluir: existem exemplares nesta localização.");
+        var exemplares = await db.Exemplares.CountAsync(e => e.LocalizacaoId == id);
+        if (exemplares > 0)
+            throw RegraException.Conflito($"Não é possível excluir: há {Qtd(exemplares, "exemplar", "exemplares")} nesta localização.");
         db.Localizacoes.Remove(loc);
         await db.SaveChangesAsync();
     }

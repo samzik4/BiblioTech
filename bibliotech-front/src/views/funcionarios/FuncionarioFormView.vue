@@ -1,6 +1,6 @@
 <template>
   <div>
-    <CabecalhoPagina :titulo="id ? 'Editar Funcionário' : 'Cadastrar Funcionário'" subtitulo="O funcionário entra no sistema com o e-mail e a senha" />
+    <CabecalhoPagina :titulo="id ? 'Editar Funcionário' : 'Cadastrar Funcionário'" subtitulo="Depois de salvar, gere o link para o funcionário definir a própria senha" />
     <div class="card">
       <div class="card-body">
         <form @submit.prevent="salvar">
@@ -25,18 +25,6 @@
               <label>E-mail (login) <span class="obrigatorio">*</span></label>
               <input v-model="form.email" type="email" class="form-control" maxlength="150" autocomplete="off" required />
             </div>
-            <div class="form-group col-md-6">
-              <label>Senha <span v-if="!id" class="obrigatorio">*</span></label>
-              <input
-                v-model="form.senha"
-                type="password"
-                class="form-control"
-                minlength="6"
-                autocomplete="new-password"
-                :placeholder="id ? 'Deixe em branco para manter a atual' : 'Mínimo de 6 caracteres'"
-                :required="!id"
-              />
-            </div>
           </div>
           <div class="d-flex justify-content-end botoes">
             <button type="button" class="btn btn-cancelar" @click="router.back()">Cancelar</button>
@@ -45,6 +33,8 @@
         </form>
       </div>
     </div>
+
+    <LinkSenhaModal :link="link?.link ?? null" :expira="link?.expira ?? null" :nome="form.nome" :email="form.email" @fechar="concluir" />
   </div>
 </template>
 
@@ -52,15 +42,18 @@
 import { onMounted, reactive, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import CabecalhoPagina from '@/components/CabecalhoPagina.vue'
+import LinkSenhaModal from '@/components/LinkSenhaModal.vue'
 import { api } from '@/services/api'
 import { erro, sucesso } from '@/utils/alertas'
 import { cpf, hoje, telefone } from '@/utils/formatos'
+import { gerarLinkSenha, type LinkSenha } from '@/utils/linkSenha'
 import type { Funcionario } from '@/types'
 
 const route = useRoute()
 const router = useRouter()
 const id = route.params.id as string | undefined
-const form = reactive({ nome: '', cpf: '', dataAdmissao: hoje(), telefone: '', email: '', senha: '' })
+const form = reactive({ nome: '', cpf: '', dataAdmissao: hoje(), telefone: '', email: '' })
+const link = ref<LinkSenha | null>(null)
 const enviando = ref(false)
 
 onMounted(async () => {
@@ -77,15 +70,24 @@ onMounted(async () => {
 async function salvar() {
   enviando.value = true
   try {
-    const corpo = { ...form, senha: form.senha || null }
-    if (id) await api.put(`/funcionarios/${id}`, corpo)
-    else await api.post('/funcionarios', corpo)
-    sucesso(id ? 'Funcionário atualizado' : 'Funcionário cadastrado')
-    router.push('/funcionarios')
+    if (id) {
+      await api.put(`/funcionarios/${id}`, form)
+      sucesso('Funcionário atualizado')
+      router.push('/funcionarios')
+    } else {
+      const { data } = await api.post<Funcionario>('/funcionarios', form)
+      sucesso('Funcionário cadastrado')
+      link.value = await gerarLinkSenha(data.id)
+    }
   } catch (e) {
     erro(e, 'Não foi possível salvar')
   } finally {
     enviando.value = false
   }
+}
+
+function concluir() {
+  link.value = null
+  router.push('/funcionarios')
 }
 </script>

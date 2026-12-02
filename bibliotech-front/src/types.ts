@@ -5,6 +5,7 @@ export interface Funcionario {
   dataAdmissao: string
   telefone: string
   email: string
+  ativo: boolean
 }
 
 export interface Usuario {

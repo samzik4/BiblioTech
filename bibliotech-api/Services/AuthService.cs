@@ -23,6 +23,8 @@ public class AuthService(AppDbContext db, IConfiguration config, EmailService em
         if (funcionario is null || string.IsNullOrEmpty(req.Senha) ||
             _hasher.VerifyHashedPassword(funcionario, funcionario.SenhaHash, req.Senha) == PasswordVerificationResult.Failed)
             throw new RegraException("E-mail ou senha incorretos.", StatusCodes.Status401Unauthorized);
+        if (!funcionario.Ativo)
+            throw new RegraException("Seu acesso está inativo. Procure o responsável pelo sistema.", StatusCodes.Status401Unauthorized);
 
         return GerarToken(funcionario);
     }
@@ -67,17 +69,32 @@ public class AuthService(AppDbContext db, IConfiguration config, EmailService em
             $"<p>Olá, {funcionario.Nome}.</p><p>Para redefinir sua senha, acesse: <a href=\"{link}\">{link}</a></p><p>O link expira em 1 hora.</p>");
     }
 
-    public async Task RedefinirSenha(RedefinirSenhaRequest req)
+    /// <summary>Dados do funcionário dono do link, para a tela de definir senha.</summary>
+    public async Task<DefinirSenhaInfoResponse> InfoLinkSenha(string token)
     {
-        var token = Validar.Obrigatorio(req.Token, "Token");
-        var funcionario = await db.Funcionarios.SingleOrDefaultAsync(f => f.TokenReset == token);
-        if (funcionario is null || funcionario.TokenResetExpira < DateTime.UtcNow)
-            throw new RegraException("Link de redefinição inválido ou expirado.");
+        var funcionario = await BuscarPorToken(token);
+        return new DefinirSenhaInfoResponse(funcionario.Nome, funcionario.Email);
+    }
+
+    /// <summary>Define a senha pelo link e devolve o e-mail para preencher o login.</summary>
+    public async Task<string> RedefinirSenha(RedefinirSenhaRequest req)
+    {
+        var funcionario = await BuscarPorToken(req.Token);
 
         funcionario.SenhaHash = _hasher.HashPassword(funcionario, SenhaValida(req.NovaSenha));
         funcionario.TokenReset = null;
         funcionario.TokenResetExpira = null;
         await db.SaveChangesAsync();
+        return funcionario.Email;
+    }
+
+    private async Task<Funcionario> BuscarPorToken(string? token)
+    {
+        var valor = Validar.Obrigatorio(token, "Token");
+        var funcionario = await db.Funcionarios.SingleOrDefaultAsync(f => f.TokenReset == valor);
+        if (funcionario is null || !funcionario.Ativo || funcionario.TokenResetExpira < DateTime.UtcNow)
+            throw new RegraException("Link inválido ou expirado. Peça um novo link ao responsável pelo sistema.");
+        return funcionario;
     }
 
     public async Task<FuncionarioResponse> Obter(int id)
@@ -112,5 +129,5 @@ public class AuthService(AppDbContext db, IConfiguration config, EmailService em
     }
 
     private static FuncionarioResponse ParaResponse(Funcionario f) =>
-        new(f.Id, f.Nome, f.Cpf, f.DataAdmissao, f.Telefone, f.Email);
+        new(f.Id, f.Nome, f.Cpf, f.DataAdmissao, f.Telefone, f.Email, f.Ativo);
 }

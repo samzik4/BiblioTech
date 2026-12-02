@@ -1,3 +1,4 @@
+using static BiblioTech.Api.Infra.Texto;
 using System.Linq.Expressions;
 using BiblioTech.Api.Data;
 using BiblioTech.Api.Dtos;
@@ -112,8 +113,9 @@ public class ExemplarService(AppDbContext db, UsuarioLogado logado)
     public async Task Excluir(int id)
     {
         var exemplar = await db.Exemplares.FindAsync(id) ?? throw RegraException.NaoEncontrado("Exemplar");
-        if (await db.Emprestimos.AnyAsync(e => e.ExemplarId == id))
-            throw RegraException.Conflito("Não é possível excluir: o exemplar possui empréstimos registrados. Altere a situação para \"Descartado\".");
+        var emprestimos = await db.Emprestimos.CountAsync(e => e.ExemplarId == id);
+        if (emprestimos > 0)
+            throw RegraException.Conflito($"Não é possível excluir: o exemplar possui {Qtd(emprestimos, "empréstimo registrado", "empréstimos registrados")}. Altere a situação para \"Descartado\".");
         db.Exemplares.Remove(exemplar);
         await db.SaveChangesAsync();
     }

@@ -1,3 +1,4 @@
+using static BiblioTech.Api.Infra.Texto;
 using BiblioTech.Api.Data;
 using BiblioTech.Api.Dtos;
 using BiblioTech.Api.Infra;
@@ -29,8 +30,9 @@ public class GeneroService(AppDbContext db)
     public async Task Excluir(int id)
     {
         var genero = await db.Generos.FindAsync(id) ?? throw RegraException.NaoEncontrado("Gênero");
-        if (await db.Livros.AnyAsync(l => l.GeneroId == id))
-            throw RegraException.Conflito("Não é possível excluir: existem livros cadastrados com este gênero.");
+        var livros = await db.Livros.CountAsync(l => l.GeneroId == id);
+        if (livros > 0)
+            throw RegraException.Conflito($"Não é possível excluir: o gênero está em {Qtd(livros, "livro cadastrado", "livros cadastrados")}.");
         db.Generos.Remove(genero);
         await db.SaveChangesAsync();
     }

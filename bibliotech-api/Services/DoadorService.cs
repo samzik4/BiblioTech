@@ -1,3 +1,4 @@
+using static BiblioTech.Api.Infra.Texto;
 using BiblioTech.Api.Data;
 using BiblioTech.Api.Dtos;
 using BiblioTech.Api.Infra;
@@ -40,7 +41,7 @@ public class DoadorService(AppDbContext db)
         if (d.UsuarioId is not null)
         {
             if (!await db.Usuarios.AnyAsync(u => u.Id == d.UsuarioId))
-                throw RegraException.NaoEncontrado("Usuário");
+                throw RegraException.NaoEncontrado("Aluno");
             if (await db.Doadores.AnyAsync(x => x.UsuarioId == d.UsuarioId && x.Id != d.Id))
                 throw RegraException.Conflito("Este usuário já está vinculado a outro doador.");
         }
@@ -53,8 +54,9 @@ public class DoadorService(AppDbContext db)
     public async Task Excluir(int id)
     {
         var d = await db.Doadores.FindAsync(id) ?? throw RegraException.NaoEncontrado("Doador");
-        if (await db.Aquisicoes.AnyAsync(a => a.DoadorId == id))
-            throw RegraException.Conflito("Não é possível excluir: o doador possui doações registradas.");
+        var doacoes = await db.Aquisicoes.CountAsync(a => a.DoadorId == id);
+        if (doacoes > 0)
+            throw RegraException.Conflito($"Não é possível excluir: o doador possui {Qtd(doacoes, "doação registrada", "doações registradas")}.");
         db.Doadores.Remove(d);
         await db.SaveChangesAsync();
     }

@@ -124,6 +124,7 @@ label .obrigatorio {
 .btn-primary {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.35rem;
   border-radius: 8px;
   font-weight: 500;
@@ -350,4 +351,21 @@ label .obrigatorio {
 }
 .table .col-acoes {
   width: 120px;
+}
+
+/* Botão Entrar do login */
+.btn.enter-btn {
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Autopreenchimento do navegador: mantém o fundo escuro e o texto branco (sem o amarelo do Chrome) */
+input.form-control:-webkit-autofill,
+input.form-control:-webkit-autofill:hover,
+input.form-control:-webkit-autofill:focus {
+  -webkit-text-fill-color: #fff;
+  caret-color: #fff;
+  -webkit-box-shadow: 0 0 0 1000px #2a3038 inset;
+  box-shadow: 0 0 0 1000px #2a3038 inset;
+  transition: background-color 9999s ease-out 0s;
 }

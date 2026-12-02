@@ -14,6 +14,7 @@ public class Funcionario
     [Column("senha_hash_fun")] public string SenhaHash { get; set; } = "";
     [Column("token_reset_fun")] public string? TokenReset { get; set; }
     [Column("token_reset_expira_fun")] public DateTime? TokenResetExpira { get; set; }
+    [Column("ativo_fun")] public bool Ativo { get; set; } = true;
 }
 
 [Table("Usuario")]

@@ -22,10 +22,9 @@ public class FuncionarioController(FuncionarioService service) : ControllerBase
     [HttpPut("{id:int}")]
     public async Task<IActionResult> Atualizar(int id, RegistrarRequest req) => Ok(await service.Atualizar(id, req));
 
-    [HttpDelete("{id:int}")]
-    public async Task<IActionResult> Excluir(int id)
-    {
-        await service.Excluir(id);
-        return NoContent();
-    }
+    [HttpPost("{id:int}/link-senha")]
+    public async Task<IActionResult> GerarLinkSenha(int id) => Ok(await service.GerarLinkSenha(id));
+
+    [HttpPatch("{id:int}/situacao")]
+    public async Task<IActionResult> AlterarSituacao(int id, SituacaoFuncionarioRequest req) => Ok(await service.AlterarSituacao(id, req));
 }
